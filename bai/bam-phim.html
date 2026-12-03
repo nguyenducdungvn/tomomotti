@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bấm một phím, sao máy biết mình gõ chữ gì? · Tò Mò Một Tí</title>
+<meta name="description" content="Bạn bấm chữ A, nhưng máy không hề nhận được chữ A. Hành trình từ ngón tay đến chữ trên màn hình, đọc theo 3 tầng và tự đổi tên mình ra 0-1.">
+<meta property="og:title" content="Bấm một phím, sao máy biết mình gõ chữ gì?">
+<meta property="og:description" content="Máy không hề nhận được chữ A. Nó nhận một con số. Đọc theo 3 tầng và thử đổi tên mình ra 0-1.">
+<meta property="og:url" content="https://tomomotti.com/bai/bam-phim.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="top"><a href="../"><span class="lg">?</span>Tò Mò Một Tí</a><nav><a href="../#bai-viet">Bài viết</a><a href="../#hoi">Gửi câu hỏi</a></nav></header>
+
+<article class="art">
+<div class="kick">Loạt 1 · Tín hiệu đi đâu? · Bài 1/3</div>
+<h1>⌨️ Bấm một phím, sao máy biết mình gõ chữ gì?</h1>
+<p class="sub">Từ đầu ngón tay đến chữ hiện trên màn hình, mất chưa đến một cái chớp mắt.</p>
+<div class="meta">Đọc khoảng 5 phút · có phần thử tay</div>
+
+<div class="kick">① Đoán trước đi nào</div>
+<div class="box gs" data-c="1" data-x="Bàn phím chỉ báo “phím ở vị trí này vừa được nhấn” bằng một con số. Chữ A là do máy tính tự tra ra sau đó.">
+ <b>Khi bạn bấm phím A, thứ đầu tiên máy tính nhận được là gì?</b>
+ <button>Hình dạng chữ A</button>
+ <button>Một con số chỉ vị trí phím</button>
+ <button>Tiếng “cạch” của phím</button>
+ <div class="ex"></div>
+</div>
+
+<div class="kick">② Đọc theo tầng, tò mò đến đâu đọc đến đó</div>
+
+<div class="tier t1"><span class="tg">Tầng 1 · Dễ hiểu</span>
+<p>Bàn phím thật ra là một dãy công tắc. Bấm phím là đóng một công tắc.</p>
+<p>Một con chip nhỏ trong bàn phím liên tục canh xem công tắc nào vừa đóng. Nó không biết chữ, nó chỉ gửi đi một mã số kiểu “công tắc số 4 vừa đóng”.</p>
+<p>Máy tính nhận số đó, tra bảng xem số 4 là chữ gì, rồi vẽ chữ lên màn hình. Mọi thứ diễn ra trong vài phần trăm giây.</p>
+</div>
+
+<div class="tier t2"><span class="tg">Tầng 2 · Cơ chế</span>
+<h3>1. Ma trận hàng × cột</h3>
+<p>Hơn 100 phím nhưng không cần hơn 100 dây. Phím được xếp thành lưới hàng và cột. Chip quét lần lượt từng hàng, hàng trăm đến hàng nghìn lần mỗi giây, xem cột nào có điện chạy qua. Giao điểm hàng–cột cho biết phím nào đang được nhấn.</p>
+<h3>2. Gửi mã đi</h3>
+<p>Với bàn phím USB, mỗi phím có một mã theo bảng chuẩn HID. Phím A mang mã <code>4</code>. Bàn phím gói mã này vào một “báo cáo” 8 byte rồi gửi cho máy tính.</p>
+<h3>3. Hệ điều hành dịch mã</h3>
+<p>Windows đổi mã 4 sang mã quét <code>30</code> quen thuộc từ thời bàn phím cũ, rồi xem bạn đang dùng bố cục bàn phím nào, có giữ Shift hay bật Caps Lock không. Kết quả là ký tự <b>A</b>, trong bảng Unicode là số <code>65</code>, viết bằng nhị phân là <code>01000001</code>.</p>
+<h3>4. Vẽ chữ</h3>
+<p>Ứng dụng nhận ký tự, lấy hình chữ A từ phông chữ, và card đồ hoạ tô các điểm ảnh tương ứng. Màn hình 60 Hz làm mới khoảng 16,7 mili-giây một lần, nên chữ hiện ra ở lần làm mới kế tiếp.</p>
+</div>
+
+<div class="tier t3"><span class="tg">Tầng 3 · Chuyên sâu</span>
+<p><b>Chống nảy (debounce).</b> Lá kim loại trong công tắc nảy vài lần trong khoảng vài mili-giây trước khi đóng hẳn. Chip phải chờ tín hiệu ổn định, nếu không một lần bấm sẽ thành “aaa”.</p>
+<p><b>Báo cáo 8 byte.</b> Byte đầu ghi các phím bổ trợ (Ctrl, Shift, Alt), byte thứ hai để trống, sáu byte còn lại chứa mã của tối đa 6 phím đang nhấn cùng lúc. Bàn phím thường được máy hỏi thăm 125 lần mỗi giây, bàn phím chơi game có thể tới 1.000 lần.</p>
+<p><b>Gõ tiếng Việt.</b> Khi gõ Telex, bộ gõ giữ một “bộ đệm đang soạn”. Bạn gõ <code>e</code> <code>e</code> <code>s</code>, bộ gõ lần lượt sửa thành <b>e → ê → ế</b>. Chữ ế là ký tự Unicode số 7871, khi lưu bằng UTF-8 chiếm tới 3 byte, trong khi chữ A chỉ 1 byte.</p>
+<p><b>USB và Bluetooth.</b> Bluetooth gửi cùng loại báo cáo HID qua sóng vô tuyến, thường chậm hơn USB vài mili-giây và thêm thời gian “đánh thức” khi bàn phím đang ngủ để tiết kiệm pin.</p>
+</div>
+
+<div class="kick">③ Thử tay: đổi tên bạn ra 0 và 1</div>
+<div class="box">
+ <input class="in" id="nm" value="Dũng" maxlength="24" aria-label="Gõ tên của bạn">
+ <div class="out" id="bo"></div>
+ <p style="font-size:14px;color:var(--mu);margin:10px 0 0">Để ý: chữ có dấu tiếng Việt cần 2 đến 3 byte, chữ không dấu chỉ cần 1.</p>
+</div>
+<p><a class="btn" href="../minh-hoa/phim-bam.html">🎮 Xem cả hành trình 7 chặng</a><a class="btn o" href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">▶ Xem clip</a></p>
+
+<div class="kick">④ Thu hoạch hôm nay</div>
+<div class="hv">🌱 Máy tính chỉ hiểu số. Bạn vừa tự đổi tên mình ra dãy 0-1, đúng cách máy tính lưu nó.</div>
+
+<div class="kick">⑤ Câu hỏi tiếp theo</div>
+<span class="nx"><b>Sâu hơn:</b> Vì sao gõ tiếng Việt cần Telex hay VNI?</span>
+<span class="nx"><b>Sang ngang:</b> Vì sao bàn phím xếp QWERTY chứ không theo A, B, C?</span>
+<span class="nx"><b>Thử làm:</b> Đổi tên bạn sang nhị phân, gửi cho bạn bè và xem ai giải mã được.</span>
+
+<h3>Chỗ đã đơn giản hoá</h3>
+<p class="simp">Mỗi hãng bàn phím có phần mềm điều khiển (firmware) riêng. Bảng mã HID có hơn 200 mã phím; ở đây chỉ nói về chữ cái. Đường đi bên trong hệ điều hành còn qua nhiều lớp trình điều khiển hơn ba bước kể trên. Con số 65 là mã Unicode của chữ A in hoa; chữ a thường là 97.</p>
+
+<h3>Nguồn tham khảo</h3>
+<ol class="src">
+ <li>USB Implementers Forum, <i>HID Usage Tables</i>, mục Keyboard/Keypad Page (phím a = 0x04): <a href="https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf" target="_blank" rel="noopener">usb.org/…/hut1_12v2.pdf</a></li>
+ <li>Microsoft Learn, <i>Keyboard Input overview</i> (mã quét, phím ảo, ký tự): <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/about-keyboard-input" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+ <li>Unicode Consortium, bảng mã C0 Controls and Basic Latin (A = U+0041): <a href="https://www.unicode.org/charts/PDF/U0000.pdf" target="_blank" rel="noopener">unicode.org/charts/PDF/U0000.pdf</a></li>
+ <li>Unicode Consortium, bảng Latin Extended Additional (ế = U+1EBF): <a href="https://www.unicode.org/charts/PDF/U1E00.pdf" target="_blank" rel="noopener">unicode.org/charts/PDF/U1E00.pdf</a></li>
+ <li>Wikipedia, <i>Keyboard technology</i> (ma trận phím, chống nảy): <a href="https://en.wikipedia.org/wiki/Keyboard_technology" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+</ol>
+
+<div class="box hi">💬 <b>Bạn đoán đúng không?</b> Kể trong <a href="https://www.facebook.com/groups/tomomottivn" target="_blank" rel="noopener">Nhóm Tò Mò Một Tí</a>, hoặc gửi tên nhị phân của bạn để mọi người giải mã.
+ <div class="share"><button class="btn o" data-share>🔗 Chia sẻ bài này</button></div></div>
+
+<div class="pn"><a href="../">← Trang chủ</a><a href="con-chuot.html">Bài 2: Con chuột →</a></div>
+</article>
+
+<footer><b>Tò Mò Một Tí</b> · <a href="https://www.facebook.com/tomomottivn">Facebook</a> · <a href="https://www.facebook.com/groups/tomomottivn">Nhóm</a> · <a href="https://www.youtube.com/@tomomottivn">YouTube</a></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+ var nm=document.getElementById('nm'),bo=document.getElementById('bo'),enc=new TextEncoder();
+ function b8(n){return ('0000000'+n.toString(2)).slice(-8)}
+ function draw(){
+  var s=Array.from(nm.value.normalize('NFC')),h='';
+  s.forEach(function(ch){
+   if(ch===' '){h+='<div class="r"><span class="c">␣</span><span class="n">32</span><span>00100000</span></div>';return}
+   var by=Array.from(enc.encode(ch));
+   h+='<div class="r"><span class="c">'+ch.replace(/[<&]/g,'')+'</span><span class="n">'+ch.codePointAt(0)+'</span><span>'+by.map(b8).join(' ')+'</span><span style="color:var(--mu)">'+(by.length>1?by.length+' byte':'')+'</span></div>';
+  });
+  bo.innerHTML=h||'<span style="color:var(--mu)">Gõ tên bạn vào ô trên…</span>';
+ }
+ nm.addEventListener('input',draw);draw();
+})();
+</script>
+</body></html>

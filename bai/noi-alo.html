@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nói “alo”, sao bên kia nghe giống hệt? · Tò Mò Một Tí</title>
+<meta name="description" content="Điện thoại không gửi giọng bạn đi. Nó gửi một dãy số đã nén. Hành trình của tiếng alo, đọc theo 3 tầng và tự thử lấy mẫu một sóng âm.">
+<meta property="og:title" content="Nói “alo”, sao bên kia nghe giống hệt?">
+<meta property="og:description" content="Điện thoại không gửi giọng bạn đi. Đọc theo 3 tầng và thử lấy mẫu một sóng âm.">
+<meta property="og:url" content="https://tomomotti.com/bai/noi-alo.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="top"><a href="../"><span class="lg">?</span>Tò Mò Một Tí</a><nav><a href="../#bai-viet">Bài viết</a><a href="../#hoi">Gửi câu hỏi</a></nav></header>
+
+<article class="art">
+<div class="kick">Loạt 1 · Tín hiệu đi đâu? · Bài 3/3</div>
+<h1>📞 Nói “alo”, sao bên kia nghe giống hệt?</h1>
+<p class="sub">Tiếng của bạn thành số, bay qua sóng, rồi thành tiếng lại ở đầu bên kia.</p>
+<div class="meta">Đọc khoảng 6 phút · có phần thử tay</div>
+
+<div class="kick">① Đoán trước đi nào</div>
+<div class="box gs" data-c="1" data-x="Giọng bạn được đo thành hàng nghìn con số mỗi giây, nén nhỏ lại khoảng 10 lần rồi mới gửi. Máy bên kia dựng lại sóng âm từ những con số đó.">
+ <b>Khi bạn nói “alo”, điện thoại gửi đi cái gì?</b>
+ <button>Chính sóng âm giọng nói của bạn</button>
+ <button>Một dãy 0-1 đã nén, mô tả giọng bạn</button>
+ <button>Một bản ghi âm chất lượng cao nguyên vẹn</button>
+ <div class="ex"></div>
+</div>
+
+<div class="kick">② Đọc theo tầng, tò mò đến đâu đọc đến đó</div>
+
+<div class="tier t1"><span class="tg">Tầng 1 · Dễ hiểu</span>
+<p>Giọng nói là không khí rung lên. Điện thoại “chụp nhanh” độ rung ấy hàng nghìn lần mỗi giây và ghi lại bằng con số.</p>
+<p>Dãy số được nén cho gọn, gửi qua sóng và cáp quang. Điện thoại bên kia nối các con số lại thành sóng, rồi cho loa rung theo. Thế là bạn nghe thấy “alo”.</p>
+</div>
+
+<div class="tier t2"><span class="tg">Tầng 2 · Cơ chế</span>
+<h3>1. Tìm người nhận</h3>
+<p>Bấm số xong, điện thoại xin trạm phát gần nhất một kênh liên lạc. Mạng lõi tra cơ sở dữ liệu thuê bao để biết số đó thuộc nhà mạng nào, đang ở khu vực nào.</p>
+<p>Mạng phát lời gọi tìm (paging) qua các trạm trong khu vực đó. Máy người nhận nghe thấy thì đáp lại, mạng cấp kênh, và chuông reo.</p>
+<h3>2. Giọng thành số</h3>
+<p>Micro biến sóng âm thành tín hiệu điện. Bộ chuyển đổi đo tín hiệu ấy 8.000 lần mỗi giây với cuộc gọi thường, 16.000 lần với cuộc gọi HD.</p>
+<h3>3. Nén lại</h3>
+<p>Nếu gửi nguyên, mỗi giây cần khoảng 128.000 bit. Bộ mã hoá giọng nói AMR chỉ cần 12.200 bit, nhỏ đi khoảng 10 lần, vì nó gửi “công thức” mô tả giọng thay vì từng con số.</p>
+<h3>4. Bay đi và dựng lại</h3>
+<p>Dữ liệu được thêm mã sửa lỗi, gửi qua sóng vô tuyến tới trạm, đi tiếp qua cáp quang, tới trạm gần người nghe. Máy bên kia giải nén, đổi số thành tín hiệu điện, và loa rung lên.</p>
+</div>
+
+<div class="tier t3"><span class="tg">Tầng 3 · Chuyên sâu</span>
+<p><b>Định lý lấy mẫu Nyquist.</b> Muốn ghi lại âm có tần số cao nhất là f, phải đo ít nhất 2f lần mỗi giây. Cuộc gọi thường chỉ giữ dải 300–3.400 Hz, nên 8.000 lần mỗi giây là đủ. Âm “s”, “x” có nhiều tần số cao hơn, nên qua điện thoại dễ nghe lẫn.</p>
+<p><b>Mã hoá CELP.</b> AMR mô phỏng cổ họng như một ống lọc. Cứ 20 mili-giây, nó gửi thông số của ống lọc và của luồng hơi, máy bên kia dựng lại giọng từ đó.</p>
+<p><b>Mất gói và bộ đệm.</b> Với 4G VoLTE, giọng nói đi thành gói dữ liệu IP. Gói có thể đến lệch giờ hoặc mất. Máy nhận giữ một bộ đệm vài chục mili-giây để xếp lại, và “đoán” bù đoạn bị mất để bạn không nghe thấy tiếng bụp.</p>
+<p><b>2G/3G và VoLTE.</b> Mạng 2G/3G giữ riêng một đường truyền suốt cuộc gọi. VoLTE chia giọng thành gói đi chung với dữ liệu internet, thường dùng mã HD 16 kHz, nên giọng rõ và tự nhiên hơn.</p>
+</div>
+
+<div class="kick">③ Thử tay: lấy mẫu một sóng âm</div>
+<div class="box">
+ <p style="margin:0 0 8px;font-size:15px">Đường mờ là sóng âm thật (đoạn 4 mili-giây). Chấm tím là những lần đo. Đường đậm là sóng máy bên kia dựng lại từ các chấm.</p>
+ <canvas class="wv" id="cv" width="700" height="170"></canvas>
+ <div class="ctl">Số lần đo mỗi giây <input type="range" id="rt" min="2" max="16" step="1" value="8"><span id="rv" class="mono">8 kHz</span></div>
+ <div class="ctl">Độ chi tiết mỗi lần đo <input type="range" id="bt" min="2" max="12" step="1" value="8"><span id="bv" class="mono">8 bit</span></div>
+ <p id="br" style="font-size:14px;margin:10px 0 0"></p>
+</div>
+<p><a class="btn" href="../minh-hoa/cuoc-goi.html">🎮 Xem hành trình của một cuộc gọi</a><a class="btn o" href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">▶ Xem clip</a></p>
+
+<div class="kick">④ Thu hoạch hôm nay</div>
+<div class="hv">🌱 Giọng qua điện thoại nghe hơi khác giọng thật vì phần âm cao bị cắt bớt và giọng được “vẽ lại” từ số. Gọi bằng VoLTE (4G) thường rõ hơn vì đo dày gấp đôi.</div>
+
+<div class="kick">⑤ Câu hỏi tiếp theo</div>
+<span class="nx"><b>Sâu hơn:</b> Vì sao giọng qua điện thoại nghe khác giọng thật?</span>
+<span class="nx"><b>Sang ngang:</b> Gọi video bị trễ thì hình hay tiếng đến trước?</span>
+<span class="nx"><b>Thử làm:</b> Gọi cùng một người bằng mạng 3G, rồi bằng 4G hoặc Wi-Fi. Lần nào nghe rõ hơn?</span>
+
+<h3>Chỗ đã đơn giản hoá</h3>
+<p class="simp">Sóng trong phần thử tay là sóng mẫu ghép từ ba âm đơn, không phải giọng thật. Con số 128.000 bit mỗi giây tính cho 8.000 lần đo × 16 bit; tổng đài số đời cũ dùng 8 bit (64.000 bit mỗi giây). Đường đi thật của cuộc gọi qua nhiều thiết bị mạng lõi hơn những gì kể ở đây.</p>
+
+<h3>Nguồn tham khảo</h3>
+<ol class="src">
+ <li>3GPP, <i>TS 26.071: AMR speech codec, general description</i> (8 kHz, 4,75–12,2 kbit/s): <a href="https://www.3gpp.org/dynareport/26071.htm" target="_blank" rel="noopener">3gpp.org/dynareport/26071.htm</a></li>
+ <li>Wikipedia, <i>Adaptive Multi-Rate audio codec</i>: <a href="https://en.wikipedia.org/wiki/Adaptive_Multi-Rate_audio_codec" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+ <li>Wikipedia, <i>Nyquist–Shannon sampling theorem</i>: <a href="https://en.wikipedia.org/wiki/Nyquist%E2%80%93Shannon_sampling_theorem" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+ <li>Wikipedia, <i>Voice over LTE</i>: <a href="https://en.wikipedia.org/wiki/Voice_over_LTE" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+</ol>
+
+<div class="box hi">💬 <b>Bạn gọi 4G hay Wi-Fi rõ hơn?</b> Kể kết quả trong <a href="https://www.facebook.com/groups/tomomottivn" target="_blank" rel="noopener">Nhóm Tò Mò Một Tí</a>.
+ <div class="share"><button class="btn o" data-share>🔗 Chia sẻ bài này</button></div></div>
+
+<div class="pn"><a href="con-chuot.html">← Bài 2: Con chuột</a><a href="../">Trang chủ →</a></div>
+</article>
+
+<footer><b>Tò Mò Một Tí</b> · <a href="https://www.facebook.com/tomomottivn">Facebook</a> · <a href="https://www.facebook.com/groups/tomomottivn">Nhóm</a> · <a href="https://www.youtube.com/@tomomottivn">YouTube</a></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+ var cv=document.getElementById('cv'),c=cv.getContext('2d'),rt=document.getElementById('rt'),bt=document.getElementById('bt'),rv=document.getElementById('rv'),bv=document.getElementById('bv'),br=document.getElementById('br');
+ var T=0.004;
+ function s(t){return .55*Math.sin(2*Math.PI*300*t)+.3*Math.sin(2*Math.PI*900*t+1)+.15*Math.sin(2*Math.PI*2500*t+2)}
+ function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+ function draw(){
+  var W=cv.width,H=cv.height,fs=+rt.value*1000,b=+bt.value,L=Math.pow(2,b)-1,mid=H/2,A=H*.42;
+  rv.textContent=rt.value+' kHz';bv.textContent=b+' bit';
+  c.clearRect(0,0,W,H);
+  c.strokeStyle=col('--bd');c.lineWidth=1;c.beginPath();c.moveTo(0,mid);c.lineTo(W,mid);c.stroke();
+  c.strokeStyle=col('--mu');c.globalAlpha=.45;c.lineWidth=2;c.beginPath();
+  for(var i=0;i<=W;i++){var t=i/W*T,y=mid-s(t)*A;i?c.lineTo(i,y):c.moveTo(i,y)}c.stroke();c.globalAlpha=1;
+  var pts=[];for(var k=0;k*1/fs<=T+1e-9;k++){var t=k/fs,v=s(t),q=Math.round((v+1)/2*L)/L*2-1;pts.push([t/T*W,mid-q*A])}
+  c.strokeStyle=col('--ac');c.lineWidth=3;c.beginPath();pts.forEach(function(p,i){i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])});c.stroke();
+  c.fillStyle=col('--ac');pts.forEach(function(p){c.beginPath();c.arc(p[0],p[1],4,0,7);c.fill()});
+  var kb=fs*b/1000,msg='Mỗi giây cần <b>'+kb.toLocaleString('vi-VN')+' kbit</b> nếu gửi nguyên (bộ nén AMR chỉ dùng 12,2 kbit). ';
+  if(+rt.value<6)msg+='<span style="color:var(--no)">Đo quá thưa: âm 2.500 Hz biến mất hoặc biến thành âm khác.</span>';
+  else if(b<5)msg+='<span style="color:var(--no)">Mỗi lần đo quá thô: sóng thành bậc thang, nghe rè.</span>';
+  else msg+='<span style="color:var(--ok)">Đủ để nghe rõ tiếng nói.</span>';
+  br.innerHTML=msg;
+ }
+ rt.addEventListener('input',draw);bt.addEventListener('input',draw);
+ if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+ draw();
+})();
+</script>
+</body></html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hành trình của một cuộc gọi</title>
+<style>
+:root{--bg:#f5f6fb;--cd:#fff;--tx:#1b2030;--mu:#667085;--ac:#3b6cf6;--ok:#10b981;--bd:#e1e5ef;--hi:#eaf0ff;--wr:#f59e0b;--rd:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e111d;--cd:#171b2c;--tx:#e8ebf5;--mu:#98a2b8;--ac:#6d93ff;--ok:#34d399;--bd:#2a3047;--hi:#1e2745;--wr:#fbbf24;--rd:#f87171}}
+:root[data-theme="dark"]{--bg:#0e111d;--cd:#171b2c;--tx:#e8ebf5;--mu:#98a2b8;--ac:#6d93ff;--ok:#34d399;--bd:#2a3047;--hi:#1e2745;--wr:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:6px 0 2px}.sub{color:var(--mu);margin:0 0 12px;font-size:14px}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+input#k{width:100%;font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;padding:10px 12px;border-radius:10px;border:2px solid var(--ac);background:var(--bg);color:var(--tx)}
+.tabs{display:flex;gap:6px;margin-top:6px}.tabs button,.ctl button,.sw button{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:600 13px system-ui;cursor:pointer}
+.tabs button.on,.sw button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lbl{font-size:12px;color:var(--mu);margin:8px 0 2px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ctl{display:flex;gap:6px;margin-bottom:12px}.ctl button.pl{background:var(--ok);color:#fff;border-color:var(--ok)}
+.net text{font-size:9.5px;fill:var(--mu);text-anchor:middle}.net .nd{fill:var(--hi);stroke:var(--bd);stroke-width:2}.net .nd.on{stroke:var(--wr);stroke-width:4}.net .ln{stroke:var(--bd);stroke-width:3}.net .ln.on{stroke:var(--ac);stroke-width:4}.net text.e{font-size:18px;text-anchor:middle;fill:var(--tx)}
+.st{position:relative;padding-left:44px;margin-bottom:6px}
+.st:before{content:"";position:absolute;left:17px;top:34px;bottom:-8px;width:3px;background:var(--bd);border-radius:2px}
+.st:last-child:before{display:none}.st.done:before{background:var(--ok)}
+.dot{position:absolute;left:5px;top:3px;width:27px;height:27px;border-radius:50%;background:var(--bd);color:var(--mu);display:grid;place-items:center;font:700 13px system-ui}
+.st.done .dot{background:var(--ok);color:#fff}.st.act .dot{background:var(--ac);color:#fff;animation:pu 1.2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(59,108,246,.55)}100%{box-shadow:0 0 0 12px rgba(59,108,246,0)}}
+.hd{font-weight:700;padding:4px 0;cursor:pointer}.st:not(.act):not(.done) .hd{color:var(--mu)}
+.bd{background:var(--cd);border:1px solid var(--ac);border-radius:12px;padding:12px;margin:4px 0 10px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.bd p{margin:0 0 8px}.tag{display:inline-block;font:700 11px system-ui;padding:2px 8px;border-radius:99px;margin-right:6px;color:#fff}
+.t2{background:var(--wr)}.t3{background:#8b5cf6}
+.dat{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+.ch{display:inline-block;padding:3px 7px;margin:2px;border-radius:6px;background:var(--hi);color:var(--ac);font:600 12px ui-monospace,Menlo,monospace;animation:fl .6s backwards}
+.ch.b{background:var(--ac);color:#fff}.ch.o{background:var(--ok);color:#fff}
+@keyframes fl{from{opacity:0;transform:translateX(-24px)}}
+canvas{width:100%;max-width:420px;height:130px;display:block;background:var(--cd);border:1px solid var(--bd);border-radius:8px}
+.sw{display:flex;gap:4px;margin:4px 0}.sw button{padding:6px 2px;font-size:12px}
+.cmp{font-size:13px;color:var(--mu);margin-top:6px;font-family:system-ui}.cmp b{color:var(--tx)}
+.bar{height:12px;border-radius:6px;background:var(--ac);margin:3px 0}
+</style></head><body>
+<a href="../" style="display:inline-block;margin:4px 0 8px;font:600 14px system-ui;color:inherit;opacity:.7;text-decoration:none">← Tò Mò Một Tí</a>
+<h1>📞 Hành trình của một cuộc gọi</h1>
+<p class="sub">Từ lúc bấm số → mạng tìm người nhận → tiếng “alo” thành 0-1 → bay qua sóng → vang lên ở loa bên kia.</p>
+<div class="box">
+ <input id="k" type="tel" inputmode="tel" maxlength="11" value="0912345678" aria-label="Số điện thoại">
+ <div class="lbl">Loại mạng</div>
+ <div class="tabs" id="nt"><button data-v="cs" class="on">2G/3G (chuyển mạch)</button><button data-v="ps">4G VoLTE (gói IP)</button></div>
+ <div class="lbl">Mức độ chi tiết (cộng dồn)</div>
+ <div class="tabs" id="lv"><button data-v="1" class="on">Cấp 1 · Dễ hiểu</button><button data-v="2">Cấp 2 · Cơ chế</button><button data-v="3">Cấp 3 · Chuyên sâu</button></div>
+</div>
+<svg class="net" viewBox="0 0 320 84" style="width:100%;display:block;margin-bottom:8px">
+ <line id="l0" class="ln" x1="30" y1="34" x2="95" y2="34"/><line id="l1" class="ln" x1="95" y1="34" x2="160" y2="34"/><line id="l2" class="ln" x1="160" y1="34" x2="225" y2="34"/><line id="l3" class="ln" x1="225" y1="34" x2="290" y2="34"/>
+ <circle id="n0" class="nd" cx="30" cy="34" r="17"/><circle id="n1" class="nd" cx="95" cy="34" r="14"/><rect id="n2" class="nd" x="138" y="18" width="44" height="32" rx="8"/><circle id="n3" class="nd" cx="225" cy="34" r="14"/><circle id="n4" class="nd" cx="290" cy="34" r="17"/>
+ <text class="e" x="30" y="40">📱</text><text class="e" x="95" y="40">🗼</text><text class="e" x="160" y="40">🏢</text><text class="e" x="225" y="40">🗼</text><text class="e" x="290" y="40">📱</text>
+ <text x="30" y="68">Bạn</text><text x="95" y="68">Trạm A</text><text id="core" x="160" y="68">Mạng lõi</text><text x="225" y="68">Trạm B</text><text x="290" y="68">Người nhận</text>
+ <circle id="dot" r="5" fill="var(--wr)" style="display:none"><animateMotion id="mo" dur="2.4s" repeatCount="indefinite" path="M30,34 L290,34"/></circle>
+</svg>
+<div class="ctl"><button id="pv">◀ Lùi</button><button id="nx">Tiếp ▶</button><button id="pl" class="pl">▶ Tự chạy</button></div>
+<div id="list"></div>
+<script>
+const $=s=>document.querySelector(s);
+let lv=1,nt='cs',st=0,tm=null,P={r:8,b:8,loss:0};
+const T=(a,b)=>nt=='cs'?a:b;
+const chips=(a,c)=>a.map(v=>`<span class="ch ${c||''}">${v}</span>`).join('');
+const num=()=>$('#k').value.replace(/\D/g,'');
+const e164=n=>'+84'+n.replace(/^0/,'');
+function carrier(n){const p=+n.slice(0,3);if(n.length<3)return '?';
+ if((p>=32&&p<=39)||p==86||p==96||p==97||p==98||p==32)return 'Viettel';
+ if([81,82,83,84,85,88,91,94].includes(+n.slice(1,3)))return 'VinaPhone';
+ if([70,76,77,78,79,89,90,93].includes(+n.slice(1,3)))return 'MobiFone';
+ if([52,56,58,92].includes(+n.slice(1,3)))return 'Vietnamobile';
+ if([59,99].includes(+n.slice(1,3)))return 'Gmobile';return 'Chưa rõ';}
+function dt(d){const k='123456789*0#',i=k.indexOf(d);if(i<0)return '';return [697,770,852,941][i/3|0]+'+'+[1209,1336,1477][i%3]}
+const wf=t=>.55*Math.sin(4*Math.PI*t)+.3*Math.sin(10*Math.PI*t+1)+.1*Math.sin(18*Math.PI*t);
+const Qz=v=>{const L=2**P.b-1;return Math.round((v+1)/2*L)/L*2-1};
+function drawWave(id,mode){
+ const c=document.getElementById(id);if(!c)return;const w=c.clientWidth||300,h=130;c.width=w*2;c.height=h*2;const x=c.getContext('2d');x.scale(2,2);
+ const g=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim(),N=P.r*10,Y=v=>h/2-v*h*.42;
+ x.strokeStyle=g('--bd');x.beginPath();x.moveTo(0,h/2);x.lineTo(w,h/2);x.stroke();
+ x.strokeStyle=g('--mu');x.lineWidth=1.5;x.beginPath();for(let i=0;i<=w;i++){const y=Y(wf(i/w));i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+ const q=[];for(let i=0;i<N;i++)q.push(Qz(wf(i/N)));
+ if(mode==1){x.strokeStyle=g('--ac');x.fillStyle=g('--ac');for(let i=0;i<N;i++){const px=i/N*w,py=Y(q[i]);x.beginPath();x.moveTo(px,h/2);x.lineTo(px,py);x.stroke();x.fillRect(px-1.5,py-1.5,3,3)}return}
+ const lost=i=>P.loss&&i%7==3&&i>0&&i<N-1;const r=q.slice();
+ for(let i=0;i<N;i++)if(lost(i))r[i]=(q[i-1]+q[i+1])/2;
+ x.strokeStyle=g('--ok');x.lineWidth=2;x.beginPath();for(let i=0;i<N;i++){const px=i/N*w,py=Y(r[i]);i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
+ x.fillStyle=g('--rd');for(let i=0;i<N;i++)if(lost(i))x.fillRect(i/N*w-3,Y(r[i])-3,6,6);
+}
+function setP(k,v){P[k]=v;render()}
+const sw=(k,vs,u)=>`<div class="sw">${vs.map(v=>`<button class="${P[k]==v?'on':''}" onclick="setP('${k}',${v})">${v}${u}</button>`).join('')}</div>`;
+const S=[
+{t:'📱 Bấm số',e:[0],
+ a:[()=>'Bạn bấm dãy số. Điện thoại gom lại thành một “địa chỉ” duy nhất trên thế giới: số đầy đủ có mã quốc gia (+84).',
+    ()=>'Số được chuẩn hoá theo <b>E.164</b>: bỏ số 0 đầu, thêm +84. Ba số đầu (đầu số) cho biết nhà mạng của người nhận. Điện thoại bàn đời cũ báo từng số bằng <b>hai âm điệu DTMF</b> (một tần số hàng + một tần số cột); điện thoại di động gửi cả dãy số dưới dạng bit trong bản tin báo hiệu.',
+    ()=>'Máy chỉ gửi khi bạn nhấn “Gọi” (gửi cả cụm, không gửi từng số). Bản tin là SETUP (2G/3G) hoặc SIP INVITE (VoLTE) mang số đích dạng tel:+84…; số sai/thiếu thì mạng trả lời “số không tồn tại”.'],
+ d:()=>{const n=num();return `<div>Số bạn gọi: <b>${n||'(trống)'}</b></div><div>Chuẩn E.164: <b>${n?e164(n):'—'}</b> · nhà mạng: <b>${carrier(n)}</b></div><div class="cmp">Âm DTMF (Hz) từng số:</div>`+chips([...n].map(d=>d+' = '+dt(d)))}},
+{t:'📡 Điện thoại xin lên sóng',e:[0,1],
+ a:[()=>'Điện thoại “giơ tay” xin nói với trạm phát sóng gần nhất. Trạm kiểm tra bạn có phải thuê bao hợp lệ (qua thẻ SIM) rồi cấp cho bạn một đường truyền riêng.',
+    ()=>T('Máy gửi yêu cầu truy nhập ngẫu nhiên (RACH) lên trạm. Mạng xác thực SIM bằng phép <b>thử thách–đáp</b> (khoá bí mật nằm trong SIM) rồi cấp một <b>kênh thoại riêng</b> (một khe thời gian trong 2G), giữ chỗ suốt cuộc gọi.','Máy đã có kết nối dữ liệu 4G; nó xin thêm một <b>đường truyền riêng cho giọng nói</b> (dedicated bearer, QCI 1) để giọng nói được ưu tiên hơn lướt web hay video.'),
+    ()=>T('Xác thực A3/A8 (2G) hoặc AKA (3G); khoá Ki không bao giờ rời SIM. Mã hoá sóng bằng A5/1 (2G, đã yếu) hoặc KASUMI (3G). Đây là <b>chuyển mạch kênh</b>: tài nguyên dành riêng cho cuộc gọi.','RRC → xác thực AKA với HSS → NAS; mã hoá AES/SNOW 3G. Báo hiệu chạy trên IMS nên không cần “hạ” xuống 2G/3G (nếu không có VoLTE, máy phải CSFB).')],
+ d:()=>chips(['Máy: “tôi muốn gọi”','Trạm: “SIM của bạn là ai?”','Máy: trả lời bằng khoá bí mật','Trạm: “OK, kênh số 5 là của bạn”'],'b')},
+{t:'🔎 Mạng tìm người nhận',e:[1,2],
+ a:[()=>'Mạng giống một cuốn danh bạ khổng lồ: tra số bạn gọi để biết người đó thuộc nhà mạng nào, đang ở khu vực nào, rồi tìm đường tốt nhất chuyển cuộc gọi tới.',
+    ()=>T('Tổng đài <b>MSC</b> hỏi <b>HLR</b> (danh bạ trung tâm của nhà mạng người nhận): “số này đang ở tổng đài nào?”. HLR trả lời bằng một số tạm. Cuộc gọi được nối qua các tổng đài bằng báo hiệu SS7.','Bản tin <b>SIP INVITE</b> vào mạng IMS: <b>P-CSCF → S-CSCF</b>; S-CSCF hỏi <b>HSS</b> xem người nhận đăng ký ở đâu rồi chuyển INVITE tới đó. Khác nhà mạng thì đi qua cổng liên mạng.'),
+    ()=>T('Tra cứu bằng ISUP/MAP trên SS7, định tuyến theo bảng số và mã điểm báo hiệu; cuộc gọi chiếm một mạch 64 kbit/s (E1/TDM) suốt thời gian nói.','SIP/SDP thương lượng codec (AMR-WB, EVS) và cổng RTP; ENUM đổi số điện thoại thành địa chỉ SIP. Giọng nói đi thành gói IP, dùng chung đường với dữ liệu khác.')],
+ d:()=>chips([T('MSC','P-CSCF'),'→',T('HLR: “số này ở vùng B”','HSS: “đăng ký ở vùng B”'),'→',T('Nối tới MSC vùng B','S-CSCF chuyển INVITE')],'b')},
+{t:'🔔 Gọi tìm máy & đổ chuông',e:[2,3,4],
+ a:[()=>'Mạng “hô to” trong khu vực người nhận: “Ai là số này?”. Điện thoại người nhận nghe tên mình thì trả lời, rồi chuông reo.',
+    ()=>'Tin gọi tìm (<b>paging</b>) được phát qua các trạm trong vùng đăng ký của máy nhận. Máy đang ngủ tiết kiệm pin, cứ vài trăm mili-giây tỉnh dậy nghe một lần. Nghe thấy → trả lời → mạng cấp kênh cho bên nhận → bản tin “đang đổ chuông” (Alerting/180 Ringing) gửi về cho bạn nghe tiếng “tút…tút”.',
+    ()=>'Chu kỳ DRX khoảng 0,32–2,56 s; paging chỉ phát trong vùng nhỏ để đỡ tốn sóng. Tiếng “tút” thường do mạng tạo (ringback tone). Khi người nhận bấm nghe, bản tin CONNECT / 200 OK xác nhận và hai kênh thoại được nối.'],
+ d:()=>chips(['Mạng: “Ai là '+(num()||'…')+'?”','Máy B: “tôi đây!”','🔔 Chuông reo','Bấm nghe → CONNECT'],'o')},
+{t:'🎙️ Nói “alo”: sóng → số',e:[0],
+ a:[()=>'Tiếng bạn làm màng micro rung, tạo dòng điện lên xuống mượt (tín hiệu tương tự). Điện thoại “chụp nhanh” độ cao dòng điện hàng nghìn lần mỗi giây và ghi mỗi lần thành một con số — đó là cách biến tiếng nói thành 0 và 1.',
+    ()=>'<b>Lấy mẫu</b>: đo mỗi 1/8000 s (2G/3G, giọng hơi rè) hoặc 1/16000 s (VoLTE, giọng HD). <b>Lượng tử hoá</b>: làm tròn mỗi mẫu về một trong 2<sup>bit</sup> mức. Thử chỉnh bên dưới: ít mẫu hay ít bit thì sóng khôi phục bị méo.',
+    ()=>'Nyquist: tần số lấy mẫu phải ≥ 2× tần số cao nhất cần giữ. Thoại băng hẹp giữ 300–3400 Hz nên 8 kHz là đủ; HD voice giữ tới ~7 kHz nên cần 16 kHz. 8000 mẫu × 16 bit = 128 kbit/s (chưa nén).'],
+ d:()=>{const N=P.r*10,L=2**P.b;return `<div class="cmp">Tần số lấy mẫu (kHz):</div>${sw('r',[2,4,8,16],'')}<div class="cmp">Số bit mỗi mẫu:</div>${sw('b',[2,4,8],'')}<canvas id="cv1"></canvas><div class="cmp">Xám = sóng gốc; chấm xanh = các mẫu. Trong 10 ms có <b>${N}</b> mẫu, mỗi mẫu có <b>${L}</b> mức = <b>${P.b}</b> bit.<br>Tốc độ thô: <b>${P.r*P.b} kbit/s</b></div>`}},
+{t:'🗜️ Nén & thêm mã sửa lỗi',e:[0,1],
+ a:[()=>'Quá nhiều bit để gửi qua sóng, nên điện thoại “nén” giọng nói: giữ phần quan trọng, bỏ phần tai người ít nghe rõ. Sau đó thêm bit dự phòng để lỡ sóng nhiễu vẫn khôi phục được.',
+    ()=>T('Bộ mã hoá giọng <b>AMR</b> (4,75–12,2 kbit/s) mô hình hoá thanh quản và miệng, chỉ gửi tham số mô hình. Rồi thêm mã chập (convolutional) được ~22,8 kbit/s trên sóng.','<b>AMR-WB</b> (6,6–23,85 kbit/s) hoặc EVS, đóng vào gói RTP/UDP/IP cứ 20 ms một gói (nén tiêu đề ROHC cho đỡ tốn).'),
+    ()=>'Kiểu CELP: tín hiệu = bộ lọc mô tả giọng + nguồn kích thích. Mỗi khung 20 ms (160 mẫu ở 8 kHz) chỉ còn vài chục bit. DTX ngừng gửi khi bạn im lặng. Nén được khoảng 10 lần mà tai vẫn hiểu.'],
+ d:()=>{const raw=P.r*P.b,cp=nt=='cs'?12.2:(P.r>=16?23.85:12.65);return `<div>Trước nén: <b>${raw} kbit/s</b></div><div class="bar" style="width:100%"></div><div>Sau nén: <b>${cp} kbit/s</b> (÷${(raw/cp).toFixed(1)})</div><div class="bar" style="width:${Math.max(4,cp/raw*100)}%;background:var(--ok)"></div><div class="cmp">Mỗi khung 20 ms ≈ <b>${Math.round(cp*20)}</b> bit.</div>`}},
+{t:'📶 Điều chế & truyền dẫn',e:[0,1,2,3,4],
+ a:[()=>'Dãy bit được “viết” lên sóng vô tuyến bằng cách thay đổi nhẹ sóng mang, bay tới trạm, đi qua cáp quang và tổng đài tới trạm bên kia, rồi lại lên sóng tới máy người nhận.',
+    ()=>T('2G dùng <b>GMSK</b> (dịch tần), chia thời gian thành khe 577 µs (TDMA): 8 người dùng chung một tần số, mỗi người một khe. 3G dùng <b>WCDMA</b>: nhân bit với mã trải phổ riêng.','4G dùng <b>OFDMA/SC-FDMA</b>: chia băng tần thành nhiều sóng con, bit nằm trên các sóng con (điều chế QPSK/16QAM). Giọng nói là gói IP, đi qua cáp quang lõi như dữ liệu khác nhưng được ưu tiên.'),
+    ()=>'Trạm kiểm tra CRC, nếu lỗi thì xin gửi lại nhanh (HARQ, 4G); điều khiển công suất để máy gần không át máy xa. Mạng lõi dùng cáp quang hàng Gbit/s. Trễ một chiều nên dưới ~150 ms để hội thoại tự nhiên.'],
+ d:()=>chips(['Bit','→',T('GMSK / WCDMA','OFDM sóng con'),'→','Sóng vô tuyến','→','Cáp quang','→','Sóng vô tuyến'],'b')},
+{t:'🔊 Tái tạo tiếng ở máy nhận',e:[4],
+ a:[()=>'Máy nhận làm ngược lại: thu sóng, đọc lại bit, ghép thành các con số, rồi biến thành dòng điện lên xuống để loa rung. Bạn nghe được “alo” từ người ở xa.',
+    ()=>'Giải điều chế → sửa lỗi → <b>giải nén</b> (tái tạo mẫu) → bộ biến đổi số-tương tự (<b>DAC</b>) → lọc làm mượt các bậc thang → khuếch đại → loa. Bộ đệm gỡ rung (jitter buffer) xếp lại gói đến sai thứ tự.',
+    ()=>'Gói mất thì bộ che mất gói (<b>PLC</b>) nội suy từ tiếng trước đó. Tổng trễ miệng → tai khoảng 100–250 ms. Khử vang (echo cancellation) chặn tiếng loa lọt ngược vào micro. VoLTE rõ hơn nhờ băng 50–7000 Hz.'],
+ d:()=>`<div class="sw"><button class="${P.loss?'':'on'}" onclick="setP('loss',0)">Sóng tốt</button><button class="${P.loss?'on':''}" onclick="setP('loss',1)">Mất vài gói tin</button></div><canvas id="cv2"></canvas><div class="cmp">Xám = tiếng gốc; xanh lá = tiếng tái tạo ở loa; ô đỏ = mẫu bị mất, được máy nội suy che lại. Thử đổi tần số lấy mẫu/bit ở bước 5 để thấy chất lượng thay đổi.</div>`}
+];
+function render(){
+ $('#list').innerHTML=S.map((s,n)=>{const cl=n<st?'done':n==st?'act':'';let b='';
+  if(n==st){b='<div class="bd"><p>'+s.a[0]()+'</p>';if(lv>=2)b+='<p><span class="tag t2">CẤP 2</span>'+s.a[1]()+'</p>';if(lv>=3)b+='<p><span class="tag t3">CẤP 3</span>'+s.a[2]()+'</p>';b+='<div class="dat">'+s.d()+'</div></div>'}
+  return `<div class="st ${cl}" data-n="${n}"><div class="dot">${n<st?'✓':n+1}</div><div class="hd">${s.t}</div>${b}</div>`}).join('');
+ const e=S[st].e;for(let i=0;i<5;i++)$('#n'+i).classList.toggle('on',e.includes(i));
+ for(let i=0;i<4;i++)$('#l'+i).classList.toggle('on',e.includes(i)&&e.includes(i+1));
+ $('#core').textContent=T('MSC + HLR','IMS + HSS');
+ const dt2=$('#dot'),mo=$('#mo');dt2.style.display=[1,2,3,5,6].includes(st)?'':'none';
+ mo.setAttribute('path',st==3?'M160,34 L290,34':st==1?'M30,34 L95,34':st==2?'M95,34 L160,34':st==5?'M30,34 L95,34':'M30,34 L290,34');
+ $('#pl').textContent=tm?'⏸ Dừng':'▶ Tự chạy';
+ drawWave('cv1',1);drawWave('cv2',2);
+}
+function go(n,sc){st=Math.max(0,Math.min(S.length-1,n));render();if(sc){const e=document.querySelector('.st.act');e&&e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function stop(){clearInterval(tm);tm=null}
+$('#nx').onclick=()=>{stop();go(st+1,1)};$('#pv').onclick=()=>{stop();go(st-1,1)};
+$('#pl').onclick=()=>{if(tm){stop();render();return}if(st>=S.length-1)st=0;tm=setInterval(()=>{if(st>=S.length-1){stop();render();return}go(st+1,1)},6500);go(st,1)};
+$('#list').onclick=e=>{const s=e.target.closest('.st');if(s&&!e.target.closest('.bd')){stop();go(+s.dataset.n,0)}};
+const tab=(id,fn)=>document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{fn(b.dataset.v);document.querySelectorAll(id+' button').forEach(x=>x.classList.toggle('on',x==b));render()});
+tab('#lv',v=>lv=+v);tab('#nt',v=>nt=v);
+$('#k').addEventListener('input',()=>{$('#k').value=num();render()});
+window.addEventListener('resize',()=>{drawWave('cv1',1);drawWave('cv2',2)});
+render();
+</script></body></html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hành trình của một phím bấm</title>
+<style>
+:root{--bg:#f5f6fb;--cd:#fff;--tx:#1b2030;--mu:#667085;--ac:#3b6cf6;--ok:#10b981;--bd:#e1e5ef;--hi:#eaf0ff;--wr:#f59e0b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e111d;--cd:#171b2c;--tx:#e8ebf5;--mu:#98a2b8;--ac:#6d93ff;--ok:#34d399;--bd:#2a3047;--hi:#1e2745;--wr:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0e111d;--cd:#171b2c;--tx:#e8ebf5;--mu:#98a2b8;--ac:#6d93ff;--ok:#34d399;--bd:#2a3047;--hi:#1e2745;--wr:#fbbf24}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:21px;margin:6px 0 2px}.sub{color:var(--mu);margin:0 0 12px;font-size:14px}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input#k{flex:1;min-width:150px;font-size:18px;padding:10px 12px;border-radius:10px;border:2px solid var(--ac);background:var(--bg);color:var(--tx)}
+.big{font:700 34px/1 ui-monospace,Menlo,monospace;background:var(--hi);color:var(--ac);border-radius:10px;padding:8px 14px;min-width:54px;text-align:center}
+.tabs{display:flex;gap:6px;margin-top:8px}.tabs button,.ctl button{flex:1;padding:9px 6px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:600 13px system-ui;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lbl{font-size:12px;color:var(--mu);margin:8px 0 4px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.ctl{display:flex;gap:6px;margin-bottom:12px}.ctl button.pl{background:var(--ok);color:#fff;border-color:var(--ok)}
+.st{position:relative;padding-left:44px;margin-bottom:6px}
+.st:before{content:"";position:absolute;left:17px;top:34px;bottom:-8px;width:3px;background:var(--bd);border-radius:2px}
+.st:last-child:before{display:none}.st.done:before{background:var(--ok)}
+.dot{position:absolute;left:5px;top:3px;width:27px;height:27px;border-radius:50%;background:var(--bd);color:var(--mu);display:grid;place-items:center;font:700 13px system-ui}
+.st.done .dot{background:var(--ok);color:#fff}.st.act .dot{background:var(--ac);color:#fff;animation:pu 1.2s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(59,108,246,.55)}100%{box-shadow:0 0 0 12px rgba(59,108,246,0)}}
+.hd{font-weight:700;padding:4px 0;cursor:pointer}.st:not(.act):not(.done) .hd{color:var(--mu)}
+.bd{background:var(--cd);border:1px solid var(--ac);border-radius:12px;padding:12px;margin:4px 0 10px;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.bd p{margin:0 0 8px}.tag{display:inline-block;font:700 11px system-ui;padding:2px 8px;border-radius:99px;margin-right:6px;color:#fff}
+.t2{background:var(--wr)}.t3{background:#8b5cf6}
+.dat{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+.ch{display:inline-block;padding:3px 7px;margin:2px;border-radius:6px;background:var(--hi);color:var(--ac);font:600 12px ui-monospace,Menlo,monospace;animation:fl .6s backwards}
+.ch.b{background:var(--ac);color:#fff}.ch.o{background:var(--ok);color:#fff}
+@keyframes fl{from{opacity:0;transform:translateX(-24px)}}
+.mx{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:300px}
+.mx i{aspect-ratio:1;border-radius:4px;background:var(--bd)}.mx i.on{background:var(--wr);animation:pu2 .8s infinite alternate}
+@keyframes pu2{to{transform:scale(1.25)}}
+.px{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;width:170px;background:#111;padding:2px;border-radius:6px}
+.px i{aspect-ratio:1;background:#1a1f2e}.px i.on{background:#9fe8ff;box-shadow:0 0 4px #9fe8ff}
+.cmp{font-size:13px;color:var(--mu);margin-top:8px}.cmp b{color:var(--tx)}
+#pad{display:none;position:relative;height:150px;margin:10px 0 0;border:2px solid var(--ac);border-radius:10px;background:var(--bg);cursor:none;touch-action:none;overflow:hidden}
+#cur{position:absolute;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:16px solid var(--ac);transform:translate(-7px,0) rotate(-20deg);pointer-events:none}
+#nut{position:absolute;right:14px;bottom:12px;padding:9px 14px;border-radius:8px;background:var(--hi);border:2px solid var(--ac);font-weight:700;font-size:13px;pointer-events:none}#nut.hv{background:var(--ok);color:#fff}
+.hint{position:absolute;left:8px;top:6px;font-size:12px;color:var(--mu);pointer-events:none}
+.cp rect,.cp polygon{fill:var(--hi);stroke:var(--ac);stroke-width:1.5;animation:gl 5s infinite}.cp text{fill:var(--tx);font-size:10px;text-anchor:middle}.cp line{stroke:var(--mu);stroke-width:1.5}
+@keyframes gl{0%,18%{stroke:var(--wr);stroke-width:4}26%,100%{stroke:var(--ac);stroke-width:1.5}}
+</style></head><body>
+<a href="../" style="display:inline-block;margin:4px 0 8px;font:600 14px system-ui;color:inherit;opacity:.7;text-decoration:none">← Tò Mò Một Tí</a>
+<h1>⌨️ Hành trình của một phím bấm</h1>
+<p class="sub">Từ ngón tay → bàn phím → CPU → màn hình. Gõ một ký tự rồi bấm ▶ để theo dõi.</p>
+<div class="box">
+ <div class="row"><input id="k" placeholder="Chạm vào đây và gõ 1 phím…" autocomplete="off" autocapitalize="off"><div class="big" id="big">A</div></div>
+ <div class='lbl'>Thiết bị</div><div class='tabs' id='md'><button data-v='kb' class='on'>⌨️ Bàn phím</button><button data-v='ms'>🖱️ Chuột</button></div><div id='pad'><div class='hint'>Khung = màn hình thu nhỏ. Di chuột / lướt ngón tay, thử bấm nút</div><div id='nut'>NÚT</div><div id='cur'></div></div><div class='lbl'>Loại kết nối</div>
+ <div class="tabs" id="cn"><button data-v="usb" class="on">🔌 USB (có dây)</button><button data-v="bt">📶 Bluetooth</button></div>
+ <div class="lbl">Mức độ chi tiết (cộng dồn)</div>
+ <div class="tabs" id="lv"><button data-v="1" class="on">Cấp 1 · Dễ hiểu</button><button data-v="2">Cấp 2 · Mã &amp; bit</button><button data-v="3">Cấp 3 · Chuyên sâu</button></div>
+</div>
+<div class="ctl"><button id="pv">◀ Lùi</button><button id="nx">Tiếp ▶</button><button id="pl" class="pl">▶ Tự chạy</button></div>
+<div id="list"></div>
+<script>
+const $=s=>document.querySelector(s);
+let ch='A',lv=1,cn='usb',st=0,tm=null;
+const hx=n=>n==null?'—':'0x'+n.toString(16).toUpperCase().padStart(2,'0');
+function info(c){
+ const lo=c.toLowerCase(),rows=['1234567890','qwertyuiop','asdfghjkl','zxcvbnm'],base=[2,0x10,0x1E,0x2C];
+ let r=-1,k=-1;rows.forEach((s,i)=>{const j=s.indexOf(lo);if(j>=0&&lo.length==1){r=i;k=j}});
+ const az=lo.length==1&&lo>='a'&&lo<='z',dg=lo.length==1&&'1234567890'.includes(lo);
+ const hid=az?4+lo.charCodeAt(0)-97:dg?(lo=='0'?0x27:0x1E+ +lo-1):c==' '?0x2C:null;
+ const sc=r>=0?base[r]+k:c==' '?0x39:null;
+ const by=[...new TextEncoder().encode(c)];
+ return{r,k,hid,sc,mod:c!==lo?2:0,cp:c.codePointAt(0),by,bin:by.map(b=>b.toString(2).padStart(8,'0'))}
+}
+function glyph(c){try{const cv=document.createElement('canvas');cv.width=10;cv.height=12;const x=cv.getContext('2d');x.font='bold 11px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(c,5,6.5);const d=x.getImageData(0,0,10,12).data;let h='<div class="px">';for(let i=0;i<120;i++)h+='<i'+(d[i*4+3]>110?' class="on"':'')+'></i>';return h+'</div>'}catch(e){return ''}}
+const chips=(a,c)=>a.map(v=>`<span class="ch ${c||''}">${v}</span>`).join('');
+const U=()=>cn=='usb';
+const KB=[
+{t:'🖐️ Bấm phím — đóng mạch',
+ a:[()=>'Ngón tay nhấn xuống, công tắc dưới phím chạm nhau nên điện chạy qua được. Một con chip nhỏ trong bàn phím liên tục “dò” xem phím nào vừa được nhấn.',
+    ()=>'Phím xếp thành <b>ma trận hàng × cột</b>. Chip lần lượt cấp điện cho từng hàng và đọc từng cột; chỗ nào có điện chạy thông chính là vị trí phím. Nhờ vậy ~20 chân điều khiển được hơn 100 phím.',
+    ()=>'Công tắc cơ học bị “nảy” vài mili-giây nên chip phải lọc nhiễu (<b>debounce</b> ~5 ms). Diode chống “phím ma” (ghosting). Firmware đổi vị trí (hàng, cột) thành mã phím theo bảng tra.'],
+ d:i=>{let m='<div class="mx">';for(let r=0;r<4;r++)for(let c=0;c<10;c++)m+='<i'+(r==i.r&&c==i.k?' class="on"':'')+'></i>';return m+'</div>'+(i.r>=0?`<div style="margin-top:6px">Hàng ${i.r+1}, cột ${i.k+1} có điện → phím “${ch}”</div>`:'<div>(Phím này nằm ngoài sơ đồ minh họa)</div>')}},
+{t:'📡 Truyền tín hiệu ra máy tính',
+ a:[()=>U()?'Mã phím được gói thành một gói dữ liệu nhỏ rồi chạy qua dây USB vào máy tính.':'Mã phím được gói thành gói dữ liệu nhỏ, bay trong không khí bằng sóng vô tuyến Bluetooth 2,4 GHz tới máy tính.',
+    ()=>U()?'Bàn phím gửi “báo cáo HID” <b>8 byte</b>: byte 0 là phím bổ trợ (Shift, Ctrl…), byte 2–7 là tối đa 6 phím đang giữ. Bit 1 = điện áp cao (~3,3 V), bit 0 = thấp (~0 V). Máy tính hỏi bàn phím (poll) mỗi 1–8 ms.':'Vẫn là báo cáo HID 8 byte, nhưng bọc thêm: tiền tố, địa chỉ thiết bị, tiêu đề, dữ liệu, CRC kiểm lỗi. Bit 0/1 được thể hiện bằng cách dịch nhẹ tần số sóng (GFSK).',
+    ()=>U()?'USB 2.0 dùng cặp dây vi sai D+/D−, mã hoá <b>NRZI + bit-stuffing</b> để bên nhận đồng bộ xung nhịp, có CRC16 kiểm lỗi; tốc độ low/full-speed 1,5/12 Mbit/s.':'BLE nhảy tần giữa 37 kênh dữ liệu, mã hoá AES-CCM, xáo bit (whitening). Độ trễ cao hơn USB (khoảng 7,5–30 ms tuỳ connection interval).'],
+ d:i=>{const rep=[i.mod,0,i.hid,0,0,0,0,0].map(b=>b==null?'??':b.toString(2).padStart(8,'0'));return (U()?'<div>Báo cáo HID (nhị phân):</div>'+chips(rep,'b'):'<div>Gói Bluetooth LE:</div>'+chips(['Tiền tố','Địa chỉ','Tiêu đề'])+chips(['HID '+hx(i.hid)],'b')+chips(['CRC'],'o'))+`<div class="cmp"><b>USB:</b> trễ ~1 ms, không cần pin. <b>Bluetooth:</b> gọn gàng, nhưng trễ cao hơn, tốn pin.</div>`}},
+{t:'🔔 Ngắt CPU — “có việc gấp!”',
+ a:[()=>'Bộ điều khiển trong máy nhận xong gói tin thì “rung chuông” báo CPU: có phím mới! CPU tạm dừng việc đang làm để xử lý ngay.',
+    ()=>'Đó là <b>ngắt (interrupt)</b>. CPU cất trạng thái đang chạy vào ngăn xếp (stack), nhảy tới đoạn mã xử lý trong bảng vector ngắt, xong việc thì quay lại làm tiếp như chưa có gì.',
+    ()=>'Bộ điều khiển xHCI (USB) hoặc Bluetooth ghi sự kiện vào hàng đợi trong RAM rồi phát ngắt MSI-X qua PCIe/APIC tới một lõi CPU. PS/2 đời cũ dùng IRQ1. Xử lý chia “nửa trên” (rất ngắn) và “nửa dưới” (làm sau) để máy không bị khựng.'],
+ d:i=>chips(['Đang chạy việc A','⚡ NGẮT','Lưu trạng thái','Chạy trình xử lý phím','Quay lại việc A'],'b')},
+{t:'🧭 Hệ điều hành dịch mã',
+ a:[()=>'Trình điều khiển (driver) nhận mã phím rồi tra bảng để biết đó là chữ gì, ví dụ phím “A” + Shift = chữ A hoa.',
+    ()=>'Chuỗi dịch: <b>mã HID/scancode → keycode → bố cục bàn phím → ký tự Unicode → byte UTF-8</b>. Với “A”: U+0041 = 65 = 01000001.',
+    ()=>'Bộ gõ tiếng Việt (IME như Unikey, Telex/VNI) chặn ở bước này: gõ “a”,“a” thành “â”, nên một phím chưa chắc ra chữ ngay; IME giữ bộ đệm “đang soạn” rồi mới gửi ký tự cuối. Sự kiện được đưa vào hàng đợi của cửa sổ đang focus.'],
+ d:i=>chips(['HID '+hx(i.hid)])+'→'+chips(['Scancode '+hx(i.sc)])+'→'+chips(['Ký tự “'+ch+'”'],'b')+'→'+chips(['U+'+i.cp.toString(16).toUpperCase().padStart(4,'0')+' = '+i.cp],'b')+'→'+chips(i.bin,'o')},
+{t:'🧠 CPU xử lý bằng 0 và 1',
+ a:[()=>'CPU chỉ hiểu 0 và 1. Mọi việc — chuyển ký tự, so sánh, lưu lại — đều là những phép tính cực nhanh trên chuỗi số nhị phân.',
+    ()=>'Chương trình là các <b>lệnh máy</b>, mỗi lệnh cũng là một chuỗi bit. CPU lặp chu trình: <b>nạp lệnh → giải mã → thực thi</b>. Dữ liệu tạm nằm trong thanh ghi (register), sau đó ghi vào RAM.',
+    ()=>'ALU gồm các cổng logic (AND, OR, XOR, NOT) dựng từ hàng tỷ transistor — mỗi transistor là một công tắc điện đóng/mở thể hiện 1/0. Pipeline chạy nhiều lệnh gối đầu; cache L1/L2/L3 giữ dữ liệu gần CPU; xung nhịp vài GHz = vài tỷ chu kỳ mỗi giây.'],
+ d:i=>`<div>MOV AL, ${hx(i.cp)}&nbsp;&nbsp;; AL = ${i.bin[0]}</div><div>CMP AL, 0x0D&nbsp;; có phải Enter?</div><div>MOV [bộ_đệm], AL ; ghi vào RAM</div><div>INC [độ_dài]&nbsp;&nbsp;; thêm 1 ký tự</div><div style="margin-top:6px">${chips(i.bin[0].split(''),'b')}</div>`},
+{t:'📝 Ứng dụng nhận ký tự',
+ a:[()=>'Hệ điều hành chuyển chữ vừa gõ cho đúng ứng dụng đang mở (Word, trình duyệt…). Ứng dụng thêm chữ đó vào văn bản của bạn.',
+    ()=>'Ứng dụng nhận sự kiện “có ký tự mới”, chèn ký tự vào <b>bộ đệm văn bản trong RAM</b> tại vị trí con trỏ, rồi yêu cầu vẽ lại phần vừa thay đổi.',
+    ()=>'Vòng lặp sự kiện (event loop) lấy thông điệp từ hàng đợi và gọi hàm xử lý; văn bản hay lưu bằng cấu trúc như gap buffer/rope để chèn nhanh. Cuối cùng ứng dụng gửi lệnh vẽ cho hệ đồ hoạ.'],
+ d:i=>`<div>Văn bản: “Xin chào<span class="ch b">${ch==' '?'␣':ch}</span>|”</div>`},
+{t:'🖥️ Hiển thị — kết quả trả về',
+ a:[()=>'Card đồ hoạ biến chữ thành các chấm sáng (điểm ảnh) trên màn hình. Bạn thấy chữ hiện ra — hành trình hoàn tất chỉ sau vài chục mili-giây!',
+    ()=>'Phông chữ cho biết hình dạng chữ; hệ thống chuyển thành lưới điểm ảnh, mỗi điểm có màu (R,G,B, mỗi màu 8 bit) ghi vào bộ nhớ khung hình (framebuffer).',
+    ()=>'GPU làm mịn viền chữ (anti-aliasing), trình tổng hợp cửa sổ ghép lớp, rồi từng khung hình được gửi qua HDMI/DisplayPort; màn hình 60–144 Hz làm mới liên tục. Tổng độ trễ từ phím đến màn hình thường khoảng 20–60 ms.'],
+ d:i=>glyph(ch)+'<div class="cmp">Mỗi ô sáng là một điểm ảnh (R,G,B = 8 bit × 3).</div>'}
+];
+let S=KB,md='kb';
+const ms={dx:0,dy:0,x:960,y:540,b:0,hit:0,clk:0},sg=n=>Math.max(-127,Math.min(127,n)),b8=n=>(n&255).toString(2).padStart(8,'0');
+function cpuSvg(reg){const dl=n=>`style='animation-delay:${n}s'`;return `<svg class='cp' viewBox='0 0 320 175' style='width:100%;max-width:440px;display:block;margin-bottom:8px'><line x1='100' y1='30' x2='114' y2='30'/><line x1='160' y1='52' x2='160' y2='76'/><line x1='100' y1='100' x2='118' y2='100'/><line x1='204' y1='100' x2='222' y2='100'/><line x1='54' y1='52' x2='54' y2='78'/><rect x='8' y='8' width='92' height='44' rx='8' ${dl(0)}/><text x='54' y='28'>RAM / Cache</text><text x='54' y='42'>lệnh + dữ liệu</text><rect x='114' y='8' width='92' height='44' rx='8' ${dl(1)}/><text x='160' y='28'>Giải mã</text><text x='160' y='42'>Control Unit</text><rect x='8' y='78' width='92' height='44' rx='8' ${dl(2)}/><text x='54' y='96'>Thanh ghi</text><text x='54' y='111'>${reg}</text><polygon points='118,76 204,76 190,124 132,124' ${dl(3)}/><text x='161' y='96'>ALU</text><text x='161' y='111'>+ − AND OR XOR</text><rect x='222' y='78' width='92' height='44' rx='8' ${dl(4)}/><text x='268' y='96'>Kết quả</text><text x='268' y='111'>→ thanh ghi/RAM</text><circle r='5' fill='var(--wr)'><animateMotion dur='5s' repeatCount='indefinite' path='M54,30 L160,30 L54,100 L161,100 L268,100'/></circle><text x='160' y='146' style='font-size:11px'>Mỗi nhịp xung: ① Nạp lệnh → ② Giải mã → ③ Thanh ghi → ④ ALU tính → ⑤ Ghi kết quả</text><text x='160' y='162' style='font-size:10px;fill:var(--mu)'>(chấm vàng = dữ liệu đang chạy; khung sáng = khối đang làm việc)</text></svg>`}
+const d4=KB[4].d;KB[4].d=i=>cpuSvg('AL='+i.bin[0])+d4(i);
+const M=[
+{t:'🔦 Cảm biến chụp ảnh mặt bàn',a:[()=>'Dưới đáy chuột có đèn LED/laser và một camera siêu nhỏ. Nó chụp ảnh mặt bàn hàng nghìn lần mỗi giây, so ảnh mới với ảnh cũ để biết chuột vừa trượt đi đâu.',()=>'Mỗi ảnh chỉ khoảng 30×30 điểm ảnh xám. Chip tìm xem hoa văn li ti của mặt bàn dịch bao nhiêu điểm → ra hai số có dấu <b>ΔX và ΔY</b> (đơn vị count). Chuột không biết mình đang ở đâu, chỉ biết mình vừa dịch bao nhiêu.',()=>'Thuật toán tương quan chéo giữa hai khung hình, 1.000–20.000 khung/giây, độ phân giải 800–26.000 DPI (count trên mỗi inch). Mặt kính trong suốt không có hoa văn nên chuột không chạy được.'],d:()=>'<div class=\'lvx\'></div>',l:()=>`ΔX = <b>${ms.dx}</b>, ΔY = <b>${ms.dy}</b> (count). Hãy rê trong khung phía trên.`},
+{t:'📡 Gửi độ dịch chuyển về máy',a:[()=>'Chuột chỉ gửi về máy hai thứ: <b>vừa dịch bao nhiêu</b> (ΔX, ΔY) và <b>nút nào đang bấm</b>, khoảng 1.000 lần mỗi giây.',()=>'Báo cáo HID khoảng 4 byte: byte 0 là các nút (bit 0 trái, bit 1 phải, bit 2 giữa), ΔX và ΔY là số nguyên có dấu 8 bit (số âm viết theo bù hai: −1 = 11111111), byte cuối là con lăn.',()=>'Nếu dịch quá ±127 trong một chu kỳ thì tách thành nhiều gói (chuột gaming dùng 16 bit). USB poll 125–8000 Hz; chuột Bluetooth thường ~125 Hz nên trễ hơn dongle 2,4 GHz riêng.'],d:()=>'<div class=\'lvx\'></div><div class=\'cmp\'>Cùng cách truyền như bàn phím (USB hoặc Bluetooth), chỉ khác nội dung gói tin.</div>',l:()=>chips([b8(ms.b),b8(sg(ms.dx)),b8(sg(ms.dy)),b8(0)],'b')+`<div class='cmp'>Nút | ΔX=${sg(ms.dx)} | ΔY=${sg(ms.dy)} | con lăn</div>`},
+{t:'🔔 Ngắt CPU',a:[()=>'Mỗi gói tin mới lại gõ cửa CPU bằng một ngắt, giống bàn phím. Chuột gửi 1.000 gói/giây nên CPU được gõ cửa 1.000 lần mỗi giây.',()=>'Driver chuột đọc gói từ bộ đệm rồi CPU quay lại việc cũ, vì thế mỗi lần ngắt phải cực ngắn.',()=>'Hệ điều hành gộp (coalesce) các gói và gắn dấu thời gian; chuột tốc độ cao có thể tạo tải ngắt đáng kể trên máy yếu.'],d:()=>chips(['Đang chạy việc A','⚡ NGẮT','Đọc ΔX, ΔY','Quay lại việc A'],'b')},
+{t:'🧭 Hệ điều hành tính vị trí',a:[()=>'Hệ điều hành cộng các độ dịch vào vị trí con trỏ cũ để ra vị trí mới (x, y) trên màn hình.',()=>'<b>x_mới = x_cũ + ΔX × độ nhạy</b>, tương tự y, rồi kẹp trong 0…rộng−1 và 0…cao−1. Gốc (0,0) ở góc trên trái, y tăng đi xuống. Thử rê ra mép khung để thấy con trỏ bị chặn lại.',()=>'Gia tốc con trỏ: chuột đi nhanh được nhân hệ số lớn hơn nên băng qua màn hình chỉ bằng một cú gạt nhẹ. Nhiều màn hình thì dùng hệ toạ độ ảo ghép liền nhau, có hệ số tỉ lệ riêng cho từng màn. Game dùng raw input để bỏ qua gia tốc.'],d:()=>'<div class=\'lvx\'></div>',l:()=>`Vị trí con trỏ: x = <b>${ms.x}</b>, y = <b>${ms.y}</b> (màn hình 1920×1080)`+chips([b8(ms.x>>8)+b8(ms.x),b8(ms.y>>8)+b8(ms.y)],'o')},
+{t:'🧠 CPU tính toán & sơ đồ bên trong',a:[()=>'CPU thực hiện phép cộng, so sánh để ra vị trí mới. Bên trong là các khối chuyên trách: lấy lệnh, giải mã, lưu tạm, tính toán.',()=>'Phép cộng x + ΔX do <b>ALU</b> làm trong một nhịp xung; phép kẹp là hai lệnh so sánh. Kết quả ghi vào thanh ghi rồi vào RAM.',()=>'ALU cộng bằng chuỗi bộ cộng đầy đủ dựng từ cổng logic: <b>tổng = A XOR B XOR nhớ_vào</b>; <b>nhớ_ra = (A AND B) OR (nhớ_vào AND (A XOR B))</b>. Mỗi cổng là vài transistor, 32 hay 64 bit nối tiếp nhau.'],d:()=>cpuSvg('EAX = x')+'<div>MOV EAX,[x]</div><div>ADD EAX,ΔX_đã_nhân</div><div>CMP EAX,1919 ; JG kẹp_mép</div><div>MOV [x],EAX</div>'},
+{t:'🖱️ Ứng dụng xác định trúng gì',a:[()=>'Ứng dụng nhận toạ độ và kiểm tra: con trỏ đang nằm trên nút nào, đường link nào? Nếu bạn bấm, nút đó sẽ được kích hoạt.',()=>'Gọi là <b>hit-testing</b>: so (x, y) với hình chữ nhật của từng nút. Nằm trong → sự kiện hover; bấm nút trái → sự kiện click.',()=>'Hệ điều hành tìm cửa sổ trên cùng chứa điểm đó (z-order) rồi đổi toạ độ sang hệ của cửa sổ; trình duyệt tìm phần tử sâu nhất chứa điểm và lan sự kiện ngược lên các phần tử cha (bubbling).'],d:()=>'<div class=\'lvx\'></div>',l:()=>`Con trỏ (${ms.x}, ${ms.y}) → ${ms.hit?'<b>trúng NÚT</b> → hover'+(ms.b?' + <b>click</b>':''):'không trúng phần tử nào'}`},
+{t:'🖥️ Vẽ con trỏ lên màn hình',a:[()=>'Hình mũi tên được vẽ tại toạ độ (x, y). Mỗi lần chuột dịch, mũi tên được vẽ lại chỗ mới nên mắt bạn thấy nó “di chuyển”. Thật ra không có gì di chuyển, chỉ là ảnh được vẽ liên tục ở vị trí khác.',()=>'Con trỏ là ảnh nhỏ (ví dụ 32×32 điểm, có nền trong suốt) đặt chồng lên khung hình tại (x, y), nên không phải vẽ lại cả màn hình.',()=>'Card đồ hoạ có “hardware cursor plane”, lớp phần cứng riêng cho con trỏ, ghép vào ngay lúc quét màn hình nên độ trễ rất thấp. Màn hình 144 Hz cho con trỏ mượt hơn vì được vẽ lại nhiều lần hơn mỗi giây.'],d:()=>{const A=['X.........','XX........','XXX.......','XXXX......','XXXXX.....','XXXXXX....','XXXXXXX...','XXXXX.....','XX.XX.....','X..XX.....','....XX....','....XX....'];let h='<div class=\'px\'>';A.forEach(r=>[...r].forEach(c=>h+='<i'+(c=='X'?' class=\'on\'':'')+'></i>'));return h+'</div><div class=\'lvx cmp\'></div>'},l:()=>`Vẽ mũi tên ở (${ms.x}, ${ms.y}). Đỉnh nhọn ở góc trên trái là “điểm nóng” (hotspot).`}
+];
+function liveUpd(){const e=document.querySelector('.lvx');if(e&&S===M&&S[st].l)e.innerHTML=S[st].l()}
+const pad=$('#pad'),cur=$('#cur'),nut=$('#nut');let lp=null,zt=null;
+function place(){const r=pad.getBoundingClientRect();if(!r.width)return;cur.style.left=(ms.x/1920*r.width)+'px';cur.style.top=(ms.y/1080*r.height)+'px';const n=nut.getBoundingClientRect(),cx=r.left+ms.x/1920*r.width,cy=r.top+ms.y/1080*r.height;ms.hit=cx>=n.left&&cx<=n.right&&cy>=n.top&&cy<=n.bottom?1:0;nut.classList.toggle('hv',!!ms.hit)}
+pad.addEventListener('pointermove',e=>{const r=pad.getBoundingClientRect();if(lp){ms.dx=Math.round((e.clientX-lp[0])*3);ms.dy=Math.round((e.clientY-lp[1])*3);const k=1920/r.width/3;ms.x=Math.max(0,Math.min(1919,Math.round(ms.x+ms.dx*k)));ms.y=Math.max(0,Math.min(1079,Math.round(ms.y+ms.dy*k)))}lp=[e.clientX,e.clientY];place();liveUpd();clearTimeout(zt);zt=setTimeout(()=>{ms.dx=ms.dy=0;liveUpd()},160)});
+pad.addEventListener('pointerdown',e=>{lp=[e.clientX,e.clientY];ms.b=e.button==2?2:1;place();if(ms.hit)ms.clk++;nut.textContent=ms.hit?'ĐÃ BẤM ×'+ms.clk:'NÚT';liveUpd()});
+pad.addEventListener('pointerup',()=>{ms.b=0;liveUpd()});pad.addEventListener('pointerleave',()=>{lp=null;ms.b=0});pad.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('#md button').forEach(b=>b.onclick=()=>{md=b.dataset.v;S=md=='kb'?KB:M;document.querySelectorAll('#md button').forEach(x=>x.classList.toggle('on',x==b));stop();st=0;render();place()});
+function render(){
+ const i=info(ch);$('#big').textContent=md=='ms'?'🖱️':(ch==' '?'␣':ch);$('#pad').style.display=md=='ms'?'block':'none';$('#k').style.display=md=='ms'?'none':'';
+ $('#list').innerHTML=S.map((s,n)=>{
+  const cl=n<st?'done':n==st?'act':'';
+  let b='';
+  if(n==st){b='<div class="bd"><p>'+s.a[0]()+'</p>';
+   if(lv>=2)b+='<p><span class="tag t2">CẤP 2</span>'+s.a[1]()+'</p>';
+   if(lv>=3)b+='<p><span class="tag t3">CẤP 3</span>'+s.a[2]()+'</p>';
+   b+='<div class="dat">'+s.d(i)+'</div></div>'}
+  return `<div class="st ${cl}" data-n="${n}"><div class="dot">${n<st?'✓':n+1}</div><div class="hd">${s.t}</div>${b}</div>`}).join('');
+ $('#pl').textContent=tm?'⏸ Dừng':'▶ Tự chạy';liveUpd();
+}
+function go(n,sc){st=Math.max(0,Math.min(S.length-1,n));render();if(sc){const e=document.querySelector('.st.act');e&&e.scrollIntoView({behavior:'smooth',block:'center'})}}
+function stop(){clearInterval(tm);tm=null}
+$('#nx').onclick=()=>{stop();go(st+1,1)};$('#pv').onclick=()=>{stop();go(st-1,1)};
+$('#pl').onclick=()=>{if(tm){stop();render();return}if(st>=S.length-1)st=0;tm=setInterval(()=>{if(st>=S.length-1){stop();render();return}go(st+1,1)},5500);go(st,1)};
+$('#list').onclick=e=>{const s=e.target.closest('.st');if(s){stop();go(+s.dataset.n,0)}};
+document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.v;document.querySelectorAll('#lv button').forEach(x=>x.classList.toggle('on',x==b));render()});
+document.querySelectorAll('#cn button').forEach(b=>b.onclick=()=>{cn=b.dataset.v;document.querySelectorAll('#cn button').forEach(x=>x.classList.toggle('on',x==b));render()});
+$('#k').addEventListener('input',e=>{const v=[...e.target.value];e.target.value='';if(!v.length)return;ch=v[v.length-1];stop();st=0;render();$('#pl').click()});
+render();
+</script></body></html>

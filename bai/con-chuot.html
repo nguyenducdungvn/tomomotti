@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chuột không biết nó ở đâu, sao con trỏ biết? · Tò Mò Một Tí</title>
+<meta name="description" content="Con chuột chỉ biết mình vừa dịch bao nhiêu. Máy tính mới là bên nhớ vị trí. Đọc theo 3 tầng và thử rê chuột trong sương mù.">
+<meta property="og:title" content="Chuột không biết nó đang ở đâu, vậy sao con trỏ biết?">
+<meta property="og:description" content="Chuột chỉ biết “vừa dịch bao nhiêu”. Đọc theo 3 tầng và thử tay ngay trong bài.">
+<meta property="og:url" content="https://tomomotti.com/bai/con-chuot.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%237c3aed'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<header class="top"><a href="../"><span class="lg">?</span>Tò Mò Một Tí</a><nav><a href="../#bai-viet">Bài viết</a><a href="../#hoi">Gửi câu hỏi</a></nav></header>
+
+<article class="art">
+<div class="kick">Loạt 1 · Tín hiệu đi đâu? · Bài 2/3</div>
+<h1>🖱️ Chuột không biết nó đang ở đâu, vậy sao con trỏ biết?</h1>
+<p class="sub">Bí mật: con chuột chỉ biết mình vừa dịch đi bao nhiêu.</p>
+<div class="meta">Đọc khoảng 5 phút · có phần thử tay</div>
+
+<div class="kick">① Đoán trước đi nào</div>
+<div class="box gs" data-c="1" data-x="Chuột chỉ báo độ dịch, ví dụ “sang phải 3, lên 1”. Máy tính tự cộng dồn để biết con trỏ đang ở đâu.">
+ <b>Con chuột báo cho máy tính điều gì?</b>
+ <button>Vị trí chính xác của con trỏ trên màn hình</button>
+ <button>Nó vừa dịch sang ngang, sang dọc bao nhiêu</button>
+ <button>Một bức ảnh chụp mặt bàn</button>
+ <div class="ex"></div>
+</div>
+
+<div class="kick">② Đọc theo tầng, tò mò đến đâu đọc đến đó</div>
+
+<div class="tier t1"><span class="tg">Tầng 1 · Dễ hiểu</span>
+<p>Hãy tưởng tượng bạn đi trong sương mù dày đặc. Bạn không biết mình đang đứng ở đâu, chỉ biết “tôi vừa bước sang phải 3 bước, lên trước 1 bước”.</p>
+<p>Con chuột cũng vậy. Nó chỉ kể lại từng bước nhỏ. Người cầm bản đồ là máy tính: nó cộng dồn từng bước để biết con trỏ đang ở chỗ nào trên màn hình.</p>
+</div>
+
+<div class="tier t2"><span class="tg">Tầng 2 · Cơ chế</span>
+<h3>1. Một chiếc máy ảnh tí hon</h3>
+<p>Dưới bụng chuột quang có một đèn LED (hoặc laser) chiếu xuống mặt bàn và một cảm biến ảnh rất nhỏ, chỉ vài chục × vài chục điểm ảnh. Nó chụp mặt bàn hàng nghìn lần mỗi giây.</p>
+<h3>2. So hai ảnh liên tiếp</h3>
+<p>Chip so ảnh mới với ảnh trước để xem các vân, hạt bụi trên mặt bàn đã trôi đi bao nhiêu. Kết quả là hai con số: ΔX (ngang) và ΔY (dọc).</p>
+<h3>3. Gửi độ dịch, không gửi vị trí</h3>
+<p>Chuột gói ΔX, ΔY cùng trạng thái các nút bấm vào một báo cáo HID nhỏ rồi gửi đi. Không có chỗ nào trong báo cáo ghi “con trỏ đang ở toạ độ 500, 300”.</p>
+<h3>4. Máy tính cộng dồn</h3>
+<p>Hệ điều hành tính <code>x mới = x cũ + ΔX × độ nhạy</code>, tương tự với y, rồi giữ con trỏ không chạy ra ngoài màn hình. Sau đó nó xem con trỏ đang nằm trên nút nào để biết bạn vừa bấm vào đâu.</p>
+</div>
+
+<div class="tier t3"><span class="tg">Tầng 3 · Chuyên sâu</span>
+<p><b>Số âm bằng bù hai.</b> Dịch sang trái là ΔX âm. Trong báo cáo HID, −3 được ghi là <code>11111101</code>, cách máy tính quen dùng để viết số âm.</p>
+<p><b>DPI.</b> Còn gọi là CPI, là số “bước” chuột đếm được khi bạn kéo nó đi 1 inch (2,54 cm). DPI càng cao, cùng một cú kéo tay, con trỏ chạy càng xa.</p>
+<p><b>Gia tốc con trỏ.</b> Windows có tuỳ chọn “Enhance pointer precision”: kéo nhanh thì con trỏ đi xa hơn tỉ lệ thường, kéo chậm thì đi ngắn hơn để chỉnh chính xác.</p>
+<p><b>Vì sao không chạy trên kính?</b> Mặt kính trong suốt và nhẵn, cảm biến không thấy vân nào để so sánh, nên không tính được độ dịch. Một số chuột laser đời mới xử lý được nhờ bắt cả những vết rất nhỏ.</p>
+</div>
+
+<div class="kick">③ Thử tay: rê chuột trong sương mù</div>
+<div class="box">
+ <p style="margin:0 0 8px;font-size:15px">Kéo hình con chuột trong khung trên (dùng chuột hoặc ngón tay). Chuột chỉ báo ΔX, ΔY. Màn hình đen bên dưới là “máy tính”, tự cộng dồn ra vị trí.</p>
+ <div class="pad" id="pd"><div class="ms" id="ms"></div></div>
+ <div class="stats"><div>ΔX gửi đi<b id="dx">0</b></div><div>ΔY gửi đi<b id="dy">0</b></div><div>Vị trí máy nhớ<b id="ps">160,60</b></div></div>
+ <div class="scr" id="sc"><div class="pt" id="pt"></div></div>
+ <div class="ctl">Độ nhạy <input type="range" id="sn" min="0.3" max="3" step="0.1" value="1"><span id="sv" class="mono">×1,0</span></div>
+ <p id="ed" style="font-size:14px;color:var(--mu);margin:8px 0 0">Thử kéo mạnh về một phía: con trỏ dừng ở mép, dù tay bạn vẫn kéo tiếp.</p>
+</div>
+<p><a class="btn" href="../minh-hoa/phim-bam.html">🎮 Xem hành trình 7 chặng (chọn chế độ Chuột)</a><a class="btn o" href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">▶ Xem clip</a></p>
+
+<div class="kick">④ Thu hoạch hôm nay</div>
+<div class="hv">🌱 Con trỏ “kẹt” ở mép màn hình vì máy tính chặn vị trí lại, còn chuột thì vẫn cứ báo độ dịch. Chỉnh DPI hay độ nhạy chính là chỉnh hệ số nhân trong phép cộng dồn ấy.</div>
+
+<div class="kick">⑤ Câu hỏi tiếp theo</div>
+<span class="nx"><b>Sâu hơn:</b> Vì sao chuột không chạy được trên mặt kính?</span>
+<span class="nx"><b>Sang ngang:</b> Màn hình cảm ứng biết ngón tay ở đâu, khác chuột thế nào?</span>
+<span class="nx"><b>Thử làm:</b> Chạy chuột trên giấy trắng, vải, gỗ, kính. Mặt nào làm con trỏ đứng im?</span>
+
+<h3>Chỗ đã đơn giản hoá</h3>
+<p class="simp">Ở phần thử tay, ΔX, ΔY tính từ chuyển động của tay bạn trên trang web, không đọc từ cảm biến chuột thật. Phép cộng dồn trong bài là tuyến tính; hệ điều hành thật dùng đường cong gia tốc. Số khung hình mỗi giây và kích thước cảm biến khác nhau tuỳ đời chuột.</p>
+
+<h3>Nguồn tham khảo</h3>
+<ol class="src">
+ <li>Wikipedia, <i>Optical mouse</i> (cảm biến ảnh, so khung hình): <a href="https://en.wikipedia.org/wiki/Optical_mouse" target="_blank" rel="noopener">en.wikipedia.org</a></li>
+ <li>Microsoft Learn, <i>About Mouse Input</i> (toạ độ con trỏ, hit-testing): <a href="https://learn.microsoft.com/en-us/windows/win32/inputdev/about-mouse-input" target="_blank" rel="noopener">learn.microsoft.com</a></li>
+ <li>USB Implementers Forum, <i>HID Usage Tables</i>, mục Generic Desktop (X, Y tương đối): <a href="https://www.usb.org/sites/default/files/documents/hut1_12v2.pdf" target="_blank" rel="noopener">usb.org/…/hut1_12v2.pdf</a></li>
+</ol>
+
+<div class="box hi">💬 <b>Mặt bàn nhà bạn có làm chuột “mù” không?</b> Kể trong <a href="https://www.facebook.com/groups/tomomottivn" target="_blank" rel="noopener">Nhóm Tò Mò Một Tí</a>.
+ <div class="share"><button class="btn o" data-share>🔗 Chia sẻ bài này</button></div></div>
+
+<div class="pn"><a href="bam-phim.html">← Bài 1: Bấm phím</a><a href="noi-alo.html">Bài 3: Nói alo →</a></div>
+</article>
+
+<footer><b>Tò Mò Một Tí</b> · <a href="https://www.facebook.com/tomomottivn">Facebook</a> · <a href="https://www.facebook.com/groups/tomomottivn">Nhóm</a> · <a href="https://www.youtube.com/@tomomottivn">YouTube</a></footer>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+ var pd=document.getElementById('pd'),ms=document.getElementById('ms'),sc=document.getElementById('sc'),pt=document.getElementById('pt'),
+  dx=document.getElementById('dx'),dy=document.getElementById('dy'),ps=document.getElementById('ps'),sn=document.getElementById('sn'),sv=document.getElementById('sv'),ed=document.getElementById('ed');
+ var x=null,y=null,lx=0,ly=0,down=false,mx=0,my=0;
+ function place(){var W=sc.clientWidth-10,H=sc.clientHeight-16;if(x===null){x=W/2;y=H/2}
+  var cx=Math.max(0,Math.min(W,x)),cy=Math.max(0,Math.min(H,y));var hit=cx!==x||cy!==y;x=cx;y=cy;
+  pt.style.left=x+'px';pt.style.top=y+'px';ps.textContent=Math.round(x)+','+Math.round(y);
+  ed.style.color=hit?'var(--ac2)':'var(--mu)';ed.textContent=hit?'⚠ Kẹt mép! Chuột vẫn báo độ dịch, nhưng máy tính chặn con trỏ lại.':'Thử kéo mạnh về một phía: con trỏ dừng ở mép, dù tay bạn vẫn kéo tiếp.';}
+ pd.addEventListener('pointerdown',function(e){down=true;lx=e.clientX;ly=e.clientY;pd.setPointerCapture(e.pointerId)});
+ pd.addEventListener('pointermove',function(e){if(!down)return;
+  var ddx=Math.round(e.clientX-lx),ddy=Math.round(e.clientY-ly);if(!ddx&&!ddy)return;lx=e.clientX;ly=e.clientY;
+  dx.textContent=(ddx>0?'+':'')+ddx;dy.textContent=(ddy>0?'+':'')+ddy;
+  var k=+sn.value;x+=ddx*k;y+=ddy*k;
+  mx=Math.max(-40,Math.min(40,mx+ddx*.3));my=Math.max(-40,Math.min(40,my+ddy*.3));
+  ms.style.transform='translate(calc(-50% + '+mx+'px),calc(-50% + '+my+'px))';place()});
+ function up(){down=false;mx=0;my=0;ms.style.transform='translate(-50%,-50%)';dx.textContent='0';dy.textContent='0'}
+ pd.addEventListener('pointerup',up);pd.addEventListener('pointercancel',up);
+ sn.addEventListener('input',function(){sv.textContent='×'+(+sn.value).toFixed(1).replace('.',',')});
+ window.addEventListener('resize',place);place();
+})();
+</script>
+</body></html>
