@@ -8,7 +8,7 @@ Trang web tĩnh (HTML, CSS, JS thuần, không cần build) của **Tò Mò Mộ
   - `bam-phim.html`, `con-chuot.html`, `noi-alo.html` (Loạt 1 · Tín hiệu đi đâu?)
 - `minh-hoa/`: minh họa tương tác đầy đủ (Hành trình của một phím bấm, của một cuộc gọi)
 - `assets/style.css`, `assets/site.js`: kiểu dáng và tương tác dùng chung
-- Tên miền tomomotti.com: thêm lại file `CNAME` (nội dung `tomomotti.com`) sau khi trỏ DNS về GitHub Pages
+- `CNAME`: tên miền tomomotti.com (DNS trên Cloudflare: 4 bản ghi A về GitHub Pages, www là CNAME về nguyenducdungvn.github.io, tắt proxy)
 
 ## Thêm bài mới
 Sao chép một file trong `bai/`, đổi nội dung, rồi thêm một thẻ `<a class="card">` vào `index.html`.
