@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hòa hợp vợ chồng: từ lệch pha đến cùng pha</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mu:#5b6478;--ac:#c2410c;--bl:#2563eb;--pk:#db2777;--gr:#16a34a;--ln:#e2e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--tx:#e8ecf5;--mu:#9aa5bd;--ac:#fb923c;--bl:#60a5fa;--pk:#f472b6;--gr:#4ade80;--ln:#2a3450}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 18px 6px;max-width:900px;margin:auto}
+h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px}h2{font-size:1.2rem;margin:0 0 8px}h3{font-size:1rem;margin:12px 0 4px}
+.sub,.note{color:var(--mu)}.note{font-size:.85rem}.sub{margin:0}
+section{max-width:900px;margin:14px auto;padding:16px;background:var(--card);border:1px solid var(--ln);border-radius:14px}
+@media(max-width:940px){section{margin:12px 10px}}
+.num{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:.85rem;margin-right:6px}
+svg{max-width:100%;height:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tabs button,button.go{border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:8px 10px;border-radius:9px;font:inherit;font-size:.85rem;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+button.go{background:var(--bl);border-color:var(--bl);color:#fff}
+.info{background:var(--bg);border-left:4px solid var(--ac);padding:10px 12px;border-radius:8px;font-size:.92rem;margin:8px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.sl label{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.m{color:var(--bl);font-weight:700}.f{color:var(--pk);font-weight:700}
+.met{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.met div{flex:1 1 130px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px;text-align:center;font-size:.8rem;color:var(--mu)}.met b{display:block;font-size:1.15rem;color:var(--tx)}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.node{border:1px solid var(--ln);border-radius:9px;padding:8px 10px;font-size:.9rem;opacity:.4;transition:.4s}.node.on{opacity:1;border-color:var(--ac);background:var(--bg)}
+.arrow{text-align:center;color:var(--mu);line-height:1}
+details{border:1px solid var(--ln);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--bg)}summary{cursor:pointer;font-weight:600;font-size:.92rem}
+details p{margin:6px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th,td{border:1px solid var(--ln);padding:6px 8px;text-align:center}td:first-child,th:first-child{text-align:left}th{background:var(--bg)}.wrap{overflow-x:auto}
+.bar{height:16px;border-radius:8px;background:var(--ln);overflow:hidden}.bar i{display:block;height:100%;transition:.3s}
+ol.st{padding-left:20px}ol.st li{margin:8px 0}
+.q{margin:10px 0}.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.q button.ok{background:#16a34a;color:#fff}.q button.no{background:#dc2626;color:#fff}
+</style></head><body>
+<a href="../index.html" style="display:inline-block;margin:4px 0 8px;font:600 14px system-ui;color:inherit;opacity:.7;text-decoration:none">← Tò Mò Một Tí</a>
+<header>
+<h1>Hòa hợp vợ chồng: từ lệch pha đến cùng pha</h1>
+<p class="sub">Bài 3 – hai cơ thể, hai nhịp. Vì sao lệch nhịp rất thường gặp, những hiểu lầm hay xảy ra và cách phối hợp để cả hai cùng thấy thỏa mãn. Tài liệu giáo dục; mô hình chỉ mang tính minh họa, không phải cặp nào cũng theo khuôn mẫu “nam nhanh, nữ chậm”.</p>
+</header>
+
+<section><h2><span class="num">1</span>Hai đường cong, một chỉ số cùng pha</h2>
+<p class="note">Chọn một tình huống hoặc tự kéo các thanh trượt. Vùng xanh lá là lúc cả hai cùng ở mức hưng phấn cao (trên 60%). Chấm tròn là mốc cực khoái nếu đạt được.</p>
+<div class="tabs" id="pre"></div>
+<svg viewBox="0 0 320 170" id="ch" role="img" aria-label="Đường cong hưng phấn của hai người" style="width:100%">
+<g id="band"></g>
+<path d="M20 140H312M20 20V140" stroke="#9aa5bd" fill="none"/>
+<line x1="20" x2="312" y1="56" y2="56" stroke="#9aa5bd" stroke-dasharray="2 4"/>
+<path id="am" fill="none" stroke="#2563eb" stroke-width="2.8"/><path id="af" fill="none" stroke="#ec4899" stroke-width="2.8"/>
+<circle id="pm" r="5" fill="#2563eb" stroke="#fff"/><circle id="pf" r="5" fill="#ec4899" stroke="#fff"/>
+<g font-size="9" fill="currentColor"><text x="4" y="18">Mức</text><text x="3" y="58">60%</text><text x="270" y="155">Thời gian →</text>
+<circle cx="30" cy="164" r="4" fill="#2563eb"/><text x="38" y="167">Chồng</text><circle cx="85" cy="164" r="4" fill="#ec4899"/><text x="93" y="167">Vợ</text><rect x="130" y="160" width="10" height="7" fill="#16a34a" opacity=".4"/><text x="144" y="167">Cùng pha</text></g>
+</svg>
+<div class="met"><div>Thời gian cùng pha<b id="m1">0%</b></div><div>Chênh lệch mốc đỉnh<b id="m2">-</b></div><div>Đánh giá<b id="m3">-</b></div></div>
+<div class="grid">
+<div class="sl"><b class="m">Chồng</b>
+<label>Khởi động chậm <span id="o1"></span></label><input type="range" id="d1" min="0" max="40" value="5">
+<label>Thời gian tăng tốc <span id="o2"></span></label><input type="range" id="r1" min="8" max="70" value="30">
+<label>Phanh (stress, lo âu) <span id="o3"></span></label><input type="range" id="k1" min="0" max="80" value="5"></div>
+<div class="sl"><b class="f">Vợ</b>
+<label>Khởi động chậm <span id="o4"></span></label><input type="range" id="d2" min="0" max="40" value="10">
+<label>Thời gian tăng tốc <span id="o5"></span></label><input type="range" id="r2" min="8" max="70" value="40">
+<label>Phanh (stress, xao nhãng) <span id="o6"></span></label><input type="range" id="k2" min="0" max="80" value="10"></div></div>
+<div class="info" id="ex"></div>
+</section>
+
+<section><h2><span class="num">2</span>Vòng tròn ham muốn: ham muốn có thể đến sau</h2>
+<p>Nhiều người, nhất là phụ nữ, không có ham muốn “tự bật” trước. Ham muốn <b>đáp ứng</b> xuất hiện sau khi bối cảnh và kích thích đã phù hợp (mô hình của Basson). Hiểu điều này giúp tránh kết luận “không muốn nghĩa là hết yêu”.</p>
+<button class="go" id="pl">▶ Chạy từng bước</button>
+<div class="chain" id="cc"></div>
+<p class="note">Thực tế ham muốn tự phát và đáp ứng đều có ở cả hai giới, chỉ khác tỷ lệ và hoàn cảnh.</p>
+</section>
+
+<section><h2><span class="num">3</span>Hiểu lầm thường gặp</h2><div id="myth"></div></section>
+
+<section><h2><span class="num">4</span>Cân “phanh và ga” của mỗi người</h2>
+<p class="note">Cơ thể đáp ứng khi ga đủ mạnh và phanh đủ nhẹ. Đánh dấu điều đang đúng với mỗi người tối nay để xem ai cần được hỗ trợ.</p>
+<div class="wrap"><table id="tb"><tr><th>Yếu tố</th><th class="m">Chồng</th><th class="f">Vợ</th></tr></table></div>
+<div class="grid" style="margin-top:8px"><div><b class="m">Chồng</b><div class="bar"><i id="g1" style="background:#2563eb"></i></div><div class="note" id="t1"></div></div><div><b class="f">Vợ</b><div class="bar"><i id="g2" style="background:#ec4899"></i></div><div class="note" id="t2"></div></div></div>
+<div class="info" id="adv"></div>
+</section>
+
+<section><h2><span class="num">5</span>Quy trình phối hợp để đạt cùng pha</h2>
+<ol class="st">
+<li><b>Chuẩn bị bối cảnh (từ nhiều giờ trước):</b> chia việc nhà, tắt thiết bị, giải quyết xung đột trước, nhắn tin hoặc âu yếm trong ngày. Việc này giảm “phanh” của bên khởi động chậm.</li>
+<li><b>Giảm phanh trước khi tăng ga:</b> thở chậm, thư giãn, bỏ kỳ vọng “phải giao hợp” hoặc “phải đạt đỉnh”. Bắt đầu bằng xúc giác không áp lực (<i>sensate focus</i>): đôi bên chạm và âu yếm mà chưa có mục tiêu nào.</li>
+<li><b>Bên nhanh làm “người giữ nhịp”:</b> dành thời gian cho bên chậm; kéo dài giai đoạn khởi động chính là chiến lược, không phải sự chờ đợi.</li>
+<li><b>Đồng bộ bằng tín hiệu:</b> nói hoặc ra hiệu đơn giản kiểu đèn giao thông.</li>
+<li><b>Sau thân mật:</b> ôm, trò chuyện. Giai đoạn này nuôi dưỡng vòng tròn ham muốn cho lần sau.</li></ol>
+<h3>Đèn giao thông giao tiếp</h3>
+<div class="grid">
+<div class="info" style="border-color:#16a34a"><b>Xanh:</b> “Thích lắm”, “Tiếp tục nhé”.</div>
+<div class="info" style="border-color:#eab308"><b>Vàng:</b> “Chậm lại chút”, “Đổi cách khác nhé”.</div>
+<div class="info" style="border-color:#dc2626"><b>Đỏ:</b> “Dừng lại”, “Tối nay mình chỉ ôm nhau thôi”. Cần được tôn trọng ngay.</div>
+<div class="info"><b>Nên tránh:</b> chỉ trích hiệu suất (“sao anh/em lại…”); thay bằng nói về cảm nhận của mình.</div></div>
+<h3>Hỗ trợ theo tình huống</h3>
+<ul>
+<li><b>Lo âu hiệu suất:</b> bỏ giao hợp ra khỏi “đích”, hít thở chậm, nói thẳng với nhau; nếu kéo dài, đi khám để loại trừ nguyên nhân mạch máu, nội tiết, thuốc.</li>
+<li><b>Xuất tinh sớm:</b> kỹ thuật dừng–bắt đầu, ưu tiên kích thích cho người vợ trước, bỏ qua quan niệm “giao hợp là điểm kết thúc”; nếu kéo dài, bác sĩ có thể kê thuốc hoặc tư vấn.</li>
+<li><b>Khô âm đạo:</b> dùng chất bôi trơn gốc nước hoặc silicone (tránh dầu, vaseline khi dùng bao cao su latex); khám nếu do mãn kinh, cho con bú hoặc thuốc.</li>
+<li><b>Ham muốn lệch kéo dài:</b> ghi nhận ham muốn dao động theo chu kỳ, tuổi, thuốc, nội tiết, con nhỏ, trầm cảm; cân nhắc gặp chuyên gia tư vấn tình dục hoặc bác sĩ.</li></ul>
+<p class="note">Nội dung mang tính giáo dục, không thay thế tư vấn y khoa hoặc tâm lý. Mọi hoạt động thân mật nên dựa trên sự đồng thuận tự nguyện của cả hai, mỗi lần.</p>
+</section>
+
+<section><h2><span class="num">6</span>Ôn nhanh</h2><div id="quiz"></div></section>
+
+<script>
+const $=id=>document.getElementById(id);const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const pk=(d,r)=>d+r+.12;
+function A(t,P,m){const rise=(1-P.k)*ss((t-P.d)/P.r),p=pk(P.d,P.r);if(1-P.k<.55)return rise;return rise*(m?1-ss((t-p)/.1):1-.6*ss((t-p)/.22))}
+const X=t=>20+t*292,Y=v=>140-v*115;
+const PR=[
+["Lệch tốc độ khởi động",[2,15,5],[14,55,10],"Một người đã sẵn sàng khi người kia mới bắt đầu ấm lên.","Ở nhiều cặp, cương dương vật khởi phát nhanh nhờ kích thích thị giác hoặc ham muốn tự phát; ở nhiều phụ nữ hưng phấn phụ thuộc bối cảnh, cảm xúc và cảm giác an toàn nên “ga” lên chậm và “phanh” dễ bật.","“Em không còn hấp dẫn”, hoặc “anh chỉ muốn cho xong”.","Kéo dài khởi động, tạo bối cảnh từ trước, người nhanh giữ nhịp, dùng tín hiệu đèn giao thông."],
+["Lo âu hiệu suất (chồng)",[5,35,55],[10,40,10],"Cương không ổn định dù vẫn yêu và muốn.","Lo lắng làm tăng adrenaline và giao cảm, Rho-kinase co cơ trơn, cản cương; tâm trí theo dõi bản thân (<i>spectatoring</i>) tạo vòng luẩn quẩn “sợ thất bại → thất bại”.","Vợ hiểu “anh hết yêu mình”; chồng hiểu “cô ấy thất vọng”.","Bỏ giao hợp khỏi vai trò đích, xúc giác không áp lực, thở chậm, nói thẳng; khám bác sĩ nếu kéo dài."],
+["Vợ bị xao nhãng hoặc stress",[5,25,5],[20,60,55],"Cơ thể chưa đáp ứng dù chồng đã sẵn sàng.","Stress và tâm trí bận làm hoạt hóa hệ ức chế (noradrenaline, serotonin, GABA); sung huyết và dịch thấm lên chậm, dễ khô và khó thoải mái.","“Cô ấy từ chối mình”; hoặc “ép buộc để xong việc”.","Chia gánh nặng chung, tạo không gian riêng, giảm phanh trước; dùng chất bôi trơn là bình thường."],
+["Đỉnh lệch nhau (xuất tinh sớm)",[0,8,0],[10,50,10],"Chồng đạt đỉnh sớm khi vợ đang lên.","Ngưỡng phản xạ xuất tinh thấp; sau đỉnh nam bước vào thời kỳ trơ nhanh còn phụ nữ vẫn đang hưng phấn.","“Anh không quan tâm em”, “em lạnh nhạt”.","Dừng–bắt đầu, dành thời gian kích thích cho vợ trước hoặc sau; không xem giao hợp là điểm kết thúc."],
+["Cả hai mệt và căng thẳng",[10,50,50],[20,60,50],"Không bên nào “vào được”.","Thiếu ngủ, stress kéo dài làm phanh cao ở cả hai.","Mỗi người tự nghĩ mình có lỗi hoặc người kia đã nguội lạnh.","Hoãn, thay bằng ôm và trò chuyện; giải quyết nguyên nhân gốc rồi quay lại."],
+["Cùng pha sau điều chỉnh",[8,40,10],[10,42,10],"Hai đường cong gần chồng khít.","Khởi động tương đương, phanh thấp ở cả hai, đỉnh cách nhau không xa.","Mục tiêu là cả hai cùng thấy thỏa mãn, không nhất thiết đạt đỉnh cùng lúc.","Duy trì thói quen chuẩn bị, giao tiếp, thử cách mới khi muốn."]];
+const S=['d1','r1','k1','d2','r2','k2'];
+function draw(){const v=S.map(i=>+$(i).value/100);S.forEach((_,i)=>$('o'+(i+1)).textContent=Math.round(v[i]*100)+'%');
+const M={d:v[0],r:v[1],k:v[2]},W={d:v[3],r:v[4],k:v[5]};let dm='',df='',bd='',n=0;
+for(let i=0;i<=200;i++){const t=i/200,a=A(t,M,1),b=A(t,W,0);dm+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(a).toFixed(1);df+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(b).toFixed(1);if(a>.6&&b>.6){n++;bd+='<rect x="'+X(t)+'" y="20" width="1.5" height="120" fill="#16a34a" opacity=".35"/>'}}
+$('am').setAttribute('d',dm);$('af').setAttribute('d',df);$('band').innerHTML=bd;
+const pm=pk(M.d,M.r),pf=pk(W.d,W.r),okm=1-M.k>=.55,okf=1-W.k>=.55;
+[['pm',pm,okm,M,1],['pf',pf,okf,W,0]].forEach(([id,p,ok,P,m])=>{const c=$(id);if(ok&&p<=1){c.setAttribute('cx',X(p));c.setAttribute('cy',Y(A(p,P,m)));c.style.display=''}else c.style.display='none'});
+const ov=Math.round(n/2),gap=(okm&&okf)?Math.round(Math.abs(pm-pf)*100):null;
+$('m1').textContent=ov+'%';$('m2').textContent=gap===null?'Có bên không đạt đỉnh':gap+'%';
+const good=ov>=25&&(gap!==null&&gap<=15);$('m3').textContent=good?'Cùng pha tốt':ov>=12?'Lệch vừa':'Lệch rõ';
+$('m3').style.color=good?'#16a34a':ov>=12?'#d97706':'#dc2626'}
+const pre=$('pre');let cur=0;PR.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>pick(i);pre.appendChild(b)});
+function pick(i){cur=i;[...pre.children].forEach((b,j)=>b.classList.toggle('on',j==i));const p=PR[i];[0,1,2].forEach(j=>{$(['d1','r1','k1'][j]).value=p[1][j];$(['d2','r2','k2'][j]).value=p[2][j]});draw();
+$('ex').innerHTML='<b>'+p[0]+'.</b> '+p[3]+'<br><b>Cơ chế:</b> '+p[4]+'<br><b>Hiểu lầm hay gặp:</b> '+p[5]+'<br><b>Cách phối hợp:</b> '+p[6]}
+S.forEach(i=>$(i).oninput=()=>{[...pre.children].forEach(b=>b.classList.remove('on'));draw()});pick(0);
+// circle
+const cs=['Thân mật cảm xúc: tin cậy, được lắng nghe','Bối cảnh phù hợp: riêng tư, đủ thời gian, bớt phanh','Kích thích có chủ ý: chạm, lời nói, không gian','Hưng phấn cơ thể: sung huyết, bôi trơn, cương','Ham muốn đáp ứng xuất hiện (“bây giờ mới thấy muốn”)','Thỏa mãn thể xác và cảm xúc → tăng gắn bó ↻ quay về bước 1'];
+const cc=$('cc');cs.forEach((c,i)=>{if(i)cc.insertAdjacentHTML('beforeend','<div class="arrow">▼</div>');cc.insertAdjacentHTML('beforeend','<div class="node" id="n'+i+'">'+(i+1)+'. '+c+'</div>')});
+let busy=false;$('pl').onclick=()=>{if(busy)return;busy=true;document.querySelectorAll('.node').forEach(n=>n.classList.remove('on'));let i=0;const t=setInterval(()=>{$('n'+i).classList.add('on');if(++i>=cs.length){clearInterval(t);busy=false}},900)};
+// myths
+const MY=[["“Ướt nghĩa là muốn, khô nghĩa là không muốn”","Sai. Phản ứng cơ thể và cảm giác chủ quan ở phụ nữ thường khớp kém hơn. Khô có thể do estrogen thấp, thuốc, cho con bú, stress hoặc chưa đủ thời gian khởi động; ướt cũng không đồng nghĩa với đồng ý. Luôn hỏi và lắng nghe câu trả lời."],
+["“Cương nghĩa là đang muốn, mềm nghĩa là hết yêu”","Cương có thể xảy ra không do ham muốn (cương về đêm), còn mềm có thể do mệt, rượu, lo âu, thuốc hay bệnh mạch máu, tiểu đường. Đó là tín hiệu của cơ thể, chưa phải thước đo tình cảm."],
+["“Cực khoái đồng thời mới là chuẩn mực”","Hiếm và không cần thiết. Đa số phụ nữ cần kích thích âm vật để đạt đỉnh, và đỉnh của hai người thường lệch nhau. Mục tiêu hợp lý là cả hai đều thấy thỏa mãn."],
+["“Ham muốn phải tự nhiên xuất hiện”","Ham muốn đáp ứng là bình thường: nó xuất hiện sau khi bối cảnh và kích thích phù hợp, nên bắt đầu thân mật khi chưa “thấy thèm” vẫn có thể ổn."],
+["“Không nói ra cũng phải hiểu”","Tín hiệu cơ thể mơ hồ, mỗi người hiểu một kiểu. Gọi tên cảm nhận (xanh–vàng–đỏ) chính xác hơn nhiều so với đoán."],
+["“Càng lâu càng giỏi”","Thời gian từ lúc bắt đầu giao hợp đến xuất tinh thường chỉ vài phút (trung vị khoảng 5–6 phút trong các nghiên cứu), và sự thỏa mãn của vợ phụ thuộc nhiều vào dạo đầu và kích thích phù hợp hơn thời gian giao hợp."],
+["“Ham muốn giảm nghĩa là tình cảm giảm”","Ham muốn dao động theo chu kỳ, tuổi, nội tiết, thuốc, trầm cảm, mệt mỏi và con nhỏ. Hãy xem đó là tín hiệu cần chăm sóc sức khỏe và mối quan hệ."]];
+MY.forEach(m=>{$('myth').insertAdjacentHTML('beforeend','<details><summary>'+m[0]+'</summary><p>'+m[1]+'</p></details>')});
+// brake / gas
+const FA=[["Cảm thấy an toàn, được yêu thương",2],["Ngủ đủ, nghỉ ngơi",1],["Có thời gian riêng, không bị làm phiền",1],["Thân mật trong ngày (ôm, nhắn tin)",1],["Cảm thấy mình hấp dẫn",1],["Căng thẳng công việc, tiền bạc",-2],["Xung đột chưa giải quyết",-2],["Mệt, thiếu ngủ",-1],["Lo về hiệu suất hoặc hình ảnh cơ thể",-2],["Rượu nhiều, thuốc ảnh hưởng",-1],["Bị làm phiền (con, điện thoại)",-1]];
+FA.forEach((f,i)=>{$('tb').insertAdjacentHTML('beforeend','<tr><td>'+(f[1]>0?'<span style="color:#16a34a">▲ Ga:</span> ':'<span style="color:#dc2626">▼ Phanh:</span> ')+f[0]+'</td><td><input type="checkbox" data-p="0" data-i="'+i+'"></td><td><input type="checkbox" data-p="1" data-i="'+i+'"></td></tr>')});
+function bf(){const n=[0,0];document.querySelectorAll('#tb input').forEach(c=>{if(c.checked)n[+c.dataset.p]+=FA[+c.dataset.i][1]});
+[0,1].forEach(p=>{const pc=Math.max(0,Math.min(100,(n[p]+8)/14*100));$('g'+(p+1)).style.width=pc+'%';$('t'+(p+1)).textContent=n[p]>=3?'Sẵn sàng (ga lớn hơn phanh)':n[p]>=0?'Tạm ổn, nên giảm bớt phanh':'Phanh đang lớn hơn ga'});
+const d=n[0]-n[1];$('adv').innerHTML=Math.min(n[0],n[1])>=3?'<b>Cả hai đang thuận lợi.</b> Giữ nhịp chậm rãi và dùng tín hiệu để cùng pha.':Math.max(n[0],n[1])<0?'<b>Cả hai đang nhiều phanh.</b> Tối nay ưu tiên nghỉ ngơi, ôm nhau và trò chuyện.':Math.abs(d)>=3?'<b>Lệch nhịp rõ.</b> Người có điểm cao hơn nên làm người giữ nhịp, giúp người còn lại giảm phanh trước.':'<b>Khá cân bằng.</b> Bắt đầu chậm và trao đổi cảm nhận.'}
+document.querySelectorAll('#tb input').forEach(c=>c.onchange=bf);bf();
+// quiz
+const Q=[["Vì sao “bên nhanh” nên làm người giữ nhịp?",["Để người chậm bắt kịp bằng cách giảm phanh và tăng ga","Để người nhanh dừng hẳn","Vì cơ thể hai giới giống hệt nhau"],0,"Kéo dài khởi động giúp hai đường cong gặp nhau."],["Điều nào mô tả đúng ham muốn đáp ứng?",["Chỉ xuất hiện khi tự nhiên thấy thèm","Xuất hiện sau khi bối cảnh và kích thích phù hợp","Luôn chứng tỏ tình cảm đã hết"],1,"Ham muốn có thể đến sau khi đã bắt đầu thân mật phù hợp."],["Khi người vợ bị khô, điều hợp lý nhất là gì?",["Kết luận cô ấy không muốn","Tìm nguyên nhân, dành thêm thời gian, dùng chất bôi trơn phù hợp, khám nếu kéo dài","Bỏ qua"],1,"Khô thường do nhiều yếu tố và có cách xử trí cụ thể."]];
+Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.classList.add(i==q[2]?'ok':'no');if(!d.querySelector('.ex'))d.insertAdjacentHTML('beforeend','<div class="note ex">'+q[3]+'</div>')};d.appendChild(b)});$('quiz').appendChild(d)});
+</script></body></html>

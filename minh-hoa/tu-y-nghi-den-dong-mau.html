@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sinh lý cương dương: từ ý nghĩ đến dòng máu</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mu:#5b6478;--ac:#c2410c;--bl:#2563eb;--ln:#e2e6ef;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--tx:#e8ecf5;--mu:#9aa5bd;--ac:#fb923c;--bl:#60a5fa;--ln:#2a3450}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:28px 18px 8px;max-width:900px;margin:auto}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 6px}h2{font-size:1.25rem;margin:0 0 8px}h3{font-size:1rem;margin:14px 0 4px}
+.sub,.note{color:var(--mu)}.sub{margin:0}.note{font-size:.85rem}
+section{max-width:900px;margin:16px auto;padding:16px;background:var(--card);border:1px solid var(--ln);border-radius:14px}
+@media(max-width:940px){section{margin:14px 10px}}
+.num{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:.85rem;margin-right:6px}
+canvas{width:100%;display:block;border-radius:10px;background:#111a2e}
+#cv{aspect-ratio:3/2}#sp{aspect-ratio:36/7;margin-top:6px}
+#c3{width:100%;height:340px;border-radius:10px;background:linear-gradient(#10172a,#1b2540);touch-action:none;overflow:hidden}
+#c3 canvas{height:100%;border-radius:0;background:none}
+.tabs,.row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center}
+.tabs button{flex:1 1 auto;border:1px solid var(--ln);background:var(--bg);color:var(--tx);padding:8px 10px;border-radius:9px;font:inherit;font-size:.85rem;cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+button.go{background:var(--bl);color:#fff;border:0;border-radius:9px;padding:8px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+button.go.alt{background:#64748b}
+.info{background:var(--bg);border-left:4px solid var(--ac);padding:10px 12px;border-radius:8px;font-size:.93rem;margin:8px 0}.info b{color:var(--ac)}
+.tag{font-size:.78rem;color:var(--mu)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.sl label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.met{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.met div{flex:1 1 92px;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px;text-align:center;font-size:.72rem;color:var(--mu)}.met b{display:block;font-size:1rem;color:var(--tx)}
+svg{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border:1px solid var(--ln);padding:7px 8px;text-align:left;vertical-align:top}th{background:var(--bg)}.wrap{overflow-x:auto}
+.chain{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.node{border:1px solid var(--ln);border-radius:9px;padding:8px 10px;font-size:.9rem;opacity:.4;transition:.4s}.node.on{opacity:1;border-color:var(--ac);background:var(--bg)}
+.arrow{text-align:center;color:var(--mu);line-height:1}
+ul{padding-left:20px;margin:6px 0}
+.q{margin:10px 0}.q button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.q button.ok{background:#16a34a;color:#fff}.q button.no{background:#dc2626;color:#fff}
+</style></head><body>
+<a href="../index.html" style="display:inline-block;margin:4px 0 8px;font:600 14px system-ui;color:inherit;opacity:.7;text-decoration:none">← Tò Mò Một Tí</a>
+<header>
+<h1>Từ một ý nghĩ đến dòng máu: sinh lý học của cương dương tâm lý</h1>
+<p class="sub">Tài liệu giáo dục y khoa, mô tả cơ chế thần kinh – mạch máu – phân tử khi não bộ khởi phát sự cương (cương do tâm lý, <i>psychogenic erection</i>). Bản viết lại: mô phỏng máu đổ dồn vào làm dương vật to dần theo thời gian.</p>
+</header>
+
+<section id="s1"><h2><span class="num">1</span>Mô phỏng: máu đổ dồn làm dương vật to dần</h2>
+<p class="note">Hình nhìn từ cạnh bên, cắt dọc thân dương vật. Chấm <span style="color:#f87171">đỏ</span> là máu động mạch chảy vào, chấm <span style="color:#60a5fa">xanh</span> là máu tĩnh mạch chảy ra. Các ô tròn là xoang hang, càng đầy máu càng phồng và đỏ sẫm. Nét đứt là kích thước lúc mềm.</p>
+<canvas id="cv" width="720" height="480"></canvas>
+<canvas id="sp" width="720" height="140"></canvas>
+<div class="tag">Đường cam: lượng máu đã đổ đầy trong hang (nở to). Đường đỏ: áp lực trong hang (độ cứng). Trục thời gian: 30 giây gần nhất của mô phỏng (thời gian đã nén lại).</div>
+<div class="met"><div>Giai đoạn<b id="mS">-</b></div><div>Máu vào<b id="mI">-</b></div><div>Máu ra<b id="mO">-</b></div><div>Chiều dài<b id="mL">-</b></div><div>Đường kính<b id="mD">-</b></div><div>Thể tích<b id="mV">-</b></div><div>Áp lực hang<b id="mP">-</b></div></div>
+<div class="grid">
+<div class="sl"><label>Tín hiệu thần kinh / NO (ga) <span id="oD">0%</span></label><input type="range" id="dr" min="0" max="100" value="0"></div>
+<div class="sl"><label>Phanh: lo âu, adrenaline <span id="oB">0%</span></label><input type="range" id="bk" min="0" max="100" value="0"></div>
+</div>
+<div class="sl"><label>Mức máu đã đổ đầy (kéo tay để xem nhanh) <span id="oV">0%</span></label><input type="range" id="r0" min="0" max="100" value="2"></div>
+<div class="row"><button class="go" id="b1">▶ Bắt đầu kích thích</button><button class="go alt" id="b2">■ Ngừng kích thích</button><button class="go alt" id="b3">Tua nhanh ×1</button></div>
+<div class="info" id="ex"></div>
+<h3>Cách đọc mô phỏng</h3>
+<ul class="note">
+<li><b>Ga tăng</b> → NO tích lũy dần → cơ trơn giãn, động mạch hang mở rộng → máu vào nhiều hơn máu ra → máu <u>đọng lại</u> trong các xoang.</li>
+<li>Xoang phồng lên nên thân dương vật <b>dài ra và to ra</b> so với nét đứt. Mức nở này tăng dần, gần như tỉ lệ với lượng máu tích lại.</li>
+<li>Khi màng trắng căng hết cỡ, nó ép các tĩnh mạch dưới màng trắng (xanh) hẹp lại: máu ra giảm mạnh. Đến đây <b>kích thước gần như không tăng thêm, nhưng áp lực tăng vọt</b>, nghĩa là dương vật cứng chắc hơn.</li>
+<li>Ngừng kích thích hoặc tăng phanh → cơ trơn co lại, tĩnh mạch mở, máu thoát ra nhanh → xẹp.</li></ul>
+</section>
+
+<section id="s2"><h2><span class="num">2</span>Hành trình tín hiệu (3D, nhìn cạnh bên)</h2>
+<p class="note">Mô hình 3D dùng cùng số liệu với mô phỏng ở trên: khi máu tích lại, dương vật dài ra, to ra và ngóc lên. Khung lưới trắng là kích thước lúc mềm.</p>
+<div id="c3"></div>
+<div class="row"><button class="go alt" id="rot">▶ Quay</button><button class="go alt" id="zi">＋</button><button class="go alt" id="zo">－</button><button class="go alt" id="rs3">Nhìn cạnh bên</button></div>
+<div class="tabs" id="tabs1"></div>
+<div class="info" id="info1"></div>
+</section>
+
+<section id="s3"><h2><span class="num">3</span>Mặt cắt ngang thân dương vật (2D)</h2>
+<p class="note">Cập nhật theo mô phỏng: xoang hang đầy máu và các tĩnh mạch bị ép lại (cơ chế khóa tĩnh mạch – <i>veno-occlusive</i>).</p>
+<svg viewBox="0 0 300 290" id="svg2" role="img" aria-label="Mặt cắt ngang dương vật">
+<circle cx="150" cy="145" r="132" fill="#f3c9a8" stroke="#c98d63" stroke-width="3"/>
+<ellipse cx="150" cy="120" rx="112" ry="82" fill="none" stroke="#e7e1c8" stroke-width="5"/>
+<circle cx="150" cy="215" r="34" fill="#e9b4a0" stroke="#e7e1c8" stroke-width="3"/>
+<circle id="cc1" cx="107" cy="115" r="46" fill="#a5483c" stroke="#f2ecd2" stroke-width="5"/>
+<circle id="cc2" cx="193" cy="115" r="46" fill="#a5483c" stroke="#f2ecd2" stroke-width="5"/>
+<circle id="bl1" cx="107" cy="115" r="12" fill="#e11d48"/><circle id="bl2" cx="193" cy="115" r="12" fill="#e11d48"/>
+<circle cx="107" cy="115" r="3.5" fill="#fff" stroke="#e11d48"/><circle cx="193" cy="115" r="3.5" fill="#fff" stroke="#e11d48"/>
+<circle cx="150" cy="215" r="6" fill="#fde68a" stroke="#92400e"/>
+<ellipse id="vn1" cx="48" cy="85" rx="9" ry="3" fill="#3b82f6"/><ellipse id="vn2" cx="252" cy="85" rx="9" ry="3" fill="#3b82f6"/>
+<ellipse id="vn3" cx="150" cy="42" rx="12" ry="4" fill="#2563eb"/><circle cx="150" cy="62" r="4" fill="#facc15"/>
+<g font-size="10" fill="currentColor"><text x="150" y="14" text-anchor="middle">Da và cân Buck</text>
+<text x="107" y="178" text-anchor="middle">Thể hang T</text><text x="193" y="178" text-anchor="middle">Thể hang P</text>
+<text x="150" y="258" text-anchor="middle">Thể xốp + niệu đạo (vàng nhạt)</text>
+<text x="150" y="28" text-anchor="middle" fill="#2563eb">Tĩnh mạch lưng sâu</text><text x="48" y="72" text-anchor="middle" fill="#3b82f6">TM dưới màng trắng</text></g>
+</svg>
+<div class="info" id="info2"></div>
+<h3>Giải phẫu then chốt</h3>
+<ul class="note">
+<li><b>Thể hang</b>: 2 trụ mô cương chứa các xoang hang lót nội mô, vách là cơ trơn và collagen.</li>
+<li><b>Màng trắng (tunica albuginea)</b>: lớp collagen hai tầng, dày và ít co giãn. Nó giới hạn mức nở và ép các tĩnh mạch dưới màng trắng khi xoang căng.</li>
+<li><b>Động mạch hang</b> (nhánh của động mạch dương vật, từ động mạch thẹn trong) chia thành <b>động mạch xoắn</b> mở thẳng vào xoang.</li>
+<li><b>Thể xốp</b> bao niệu đạo và quy đầu; ít bị ép nên niệu đạo vẫn thông.</li></ul>
+</section>
+
+<section id="s4"><h2><span class="num">4</span>Chuỗi cơ chế phân tử: NO → cGMP</h2>
+<button class="go" id="play3">▶ Chạy từng bước</button>
+<div class="chain" id="chain"></div>
+<svg viewBox="0 0 320 150" style="margin-top:10px" aria-label="Sơ đồ NO cGMP PDE5">
+<rect x="4" y="4" width="312" height="142" rx="10" fill="none" stroke="#9aa5bd"/>
+<text x="12" y="20" font-size="11" fill="currentColor">Tế bào cơ trơn xoang hang</text>
+<circle cx="45" cy="75" r="14" fill="#f59e0b"/><text x="45" y="79" text-anchor="middle" font-size="10" fill="#000">NO</text>
+<path d="M60 75h40" stroke="#f59e0b" stroke-width="3"/>
+<rect x="100" y="58" width="52" height="34" rx="6" fill="#2563eb"/><text x="126" y="72" text-anchor="middle" font-size="9" fill="#fff">sGC</text><text x="126" y="84" text-anchor="middle" font-size="8" fill="#fff">GTP→cGMP</text>
+<path d="M152 75h30" stroke="#16a34a" stroke-width="3"/>
+<rect x="182" y="58" width="44" height="34" rx="6" fill="#16a34a"/><text x="204" y="79" text-anchor="middle" font-size="10" fill="#fff">cGMP</text>
+<path d="M226 75h26" stroke="#16a34a" stroke-width="3"/>
+<rect x="252" y="50" width="58" height="50" rx="6" fill="#dc2626" fill-opacity=".85"/><text x="281" y="70" text-anchor="middle" font-size="9" fill="#fff">PKG: ↓Ca²⁺</text><text x="281" y="84" text-anchor="middle" font-size="9" fill="#fff">GIÃN CƠ TRƠN</text>
+<rect x="170" y="108" width="68" height="24" rx="6" fill="#64748b"/><text x="204" y="124" text-anchor="middle" font-size="10" fill="#fff">PDE5 phân hủy</text>
+<path d="M204 108V94" stroke="#64748b" stroke-width="2"/></svg>
+<p class="note">Thuốc ức chế PDE5 (sildenafil, tadalafil…) không tự tạo ra cương: chúng chỉ làm cGMP tồn tại lâu hơn khi đã có tín hiệu kích thích.</p>
+</section>
+
+<section id="s5"><h2><span class="num">5</span>Vì sao cương lên từ từ? Các giai đoạn</h2>
+<div class="wrap"><table>
+<tr><th>Giai đoạn</th><th>Điều gì xảy ra</th></tr>
+<tr><td><b>0. Mềm</b></td><td>Giao cảm (noradrenaline, α1) + Rho-kinase giữ cơ trơn co; máu vào rất ít.</td></tr>
+<tr><td><b>1. Tiềm tàng</b></td><td>NO tăng, động mạch giãn; lưu lượng tăng nhưng chưa dài ra.</td></tr>
+<tr><td><b>2. Căng phồng</b></td><td>Xoang giãn và đầy máu, dương vật dài và to ra; áp lực hang tăng dần.</td></tr>
+<tr><td><b>3. Cương hoàn toàn</b></td><td>Màng trắng ép tĩnh mạch, khóa đường máu ra; áp lực hang gần bằng huyết áp tâm thu.</td></tr>
+<tr><td><b>4. Cứng</b></td><td>Cơ ngồi hang và cơ hành xốp co (thần kinh thẹn, nhân Onuf S2–S4) đẩy áp lực vượt tâm thu.</td></tr>
+<tr><td><b>Xẹp</b></td><td>Giao cảm tăng, PDE5 phân hủy cGMP, cơ trơn co lại, tĩnh mạch mở, máu thoát ra.</td></tr></table></div>
+<h3>3 lý do khiến quá trình diễn ra dần dần</h3>
+<ul>
+<li><b>Tích lũy hóa học</b>: NO và cGMP phải đủ cao để vượt ngưỡng giãn của hàng triệu tế bào cơ trơn.</li>
+<li><b>Cần thời gian làm đầy</b> hệ xoang hang và kéo căng màng trắng đến mức ép tĩnh mạch.</li>
+<li><b>Cán cân ga–phanh</b> (dopamine, oxytocin, đối giao cảm, NO so với serotonin, GABA, giao cảm, lo âu) luôn dao động.</li></ul>
+</section>
+
+<section id="s6"><h2><span class="num">6</span>So sánh: cương tâm lý và cương phản xạ</h2>
+<div class="wrap"><table>
+<tr><th></th><th>Tâm lý</th><th>Phản xạ</th></tr>
+<tr><td>Khởi phát</td><td>Ý nghĩ, hình ảnh, ký ức</td><td>Chạm trực tiếp vùng sinh dục</td></tr>
+<tr><td>Đường dẫn</td><td>Não → tủy T11–L2 và S2–S4</td><td>Thần kinh lưng dương vật → thần kinh thẹn → S2–S4 → dây hang</td></tr>
+<tr><td>Cần não?</td><td>Có; dễ bị ức chế bởi lo âu</td><td>Không bắt buộc</td></tr></table></div>
+<p class="note">Hai đường thường phối hợp. Cương về đêm (pha REM, 3–5 lần/đêm) là chu kỳ sinh lý bình thường.</p>
+</section>
+
+<section id="s7"><h2><span class="num">7</span>Khi cơ chế trục trặc: rối loạn cương</h2>
+<div class="wrap"><table>
+<tr><th>Nhóm nguyên nhân</th><th>Cơ chế</th></tr>
+<tr><td>Mạch máu</td><td>Xơ vữa, tăng huyết áp, tiểu đường làm giảm dòng máu vào và ít NO</td></tr>
+<tr><td>Thần kinh</td><td>Tổn thương tủy sống, tiểu đường, phẫu thuật vùng chậu</td></tr>
+<tr><td>Nội tiết</td><td>Testosterone thấp</td></tr>
+<tr><td>Tâm lý</td><td>Lo âu hiệu suất, trầm cảm, stress: tăng giao cảm (phanh)</td></tr>
+<tr><td>Thuốc, lối sống</td><td>Một số thuốc hạ áp, chống trầm cảm; hút thuốc, rượu, béo phì</td></tr>
+<tr><td>Rò tĩnh mạch</td><td>Màng trắng hoặc cơ trơn kém, tĩnh mạch không bị ép đủ nên máu thoát ra, không giữ được áp lực</td></tr></table></div>
+<h3>Hướng điều trị (cần bác sĩ chỉ định)</h3>
+<ul><li>Lối sống, kiểm soát bệnh nền, tư vấn tâm lý.</li>
+<li>Thuốc ức chế PDE5 (sildenafil, tadalafil, vardenafil, avanafil). <b>Chống chỉ định với nhóm nitrat.</b></li>
+<li>Thuốc tiêm hang (alprostadil), bơm hút chân không, đặt thể hang nhân tạo.</li>
+<li>ED có thể là dấu hiệu sớm của bệnh tim mạch; nên đi khám sớm khi kéo dài.</li></ul>
+<p class="note">Nội dung chỉ có tính giáo dục, không thay thế tư vấn của bác sĩ.</p>
+</section>
+
+<section id="s8"><h2><span class="num">8</span>Ôn nhanh</h2><div id="quiz"></div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+// ---- mô hình
+const SIM={V:.02,dEff:0,comp:0,P:8,Qin:.16,Qout:.16,speed:1,sa:0,sv:0,t:0};
+let handV=false;
+function stepSim(dt){const drive=+$('dr').value/100,brake=+$('bk').value/100;
+SIM.dEff+=(drive-SIM.dEff)*Math.min(1,dt*.6);
+const de=SIM.dEff*(1-.9*brake),V=SIM.V,relax=Math.min(1,de/.3);
+const comp=ss((V-.3)/.5)*relax,P=8+12*V+85*Math.pow(V,4);
+const Qin=.16+.9*de*(1-.4*V),Qout=.02*P*(1-.95*comp);
+SIM.V=Math.max(0,Math.min(1,V+.12*(Qin-Qout)*dt));SIM.comp=comp;SIM.P=P;SIM.Qin=Qin;SIM.Qout=Qout}
+const geo=()=>{const V=SIM.V,g=Math.min(1,V/.85);return{g,Lf:1+.5*g,Df:1+.4*g,rig:ss((V-.2)/.7)}};
+// ---- canvas 2D
+const cv=$('cv'),ctx=cv.getContext('2d'),sp=$('sp'),sx=sp.getContext('2d');
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const PA=[],PV=[],hist=[];let hT=0;
+function draw(dt){const V=SIM.V,{Lf,Df}=geo(),x0=75,cy=135,L=95*Lf,hh=15*Df,comp=SIM.comp,vy=cy-hh-14;
+SIM.sa+=SIM.Qin*dt*16;while(SIM.sa>=1&&PA.length<90){SIM.sa--;PA.push({x:6,tx:x0+hh+Math.random()*(L-2*hh)*.9,ty:cy+(Math.random()-.5)*hh*1.3,c:0,a:1})}SIM.sa=Math.min(SIM.sa,1);
+SIM.sv+=SIM.Qout*dt*16;while(SIM.sv>=1&&PV.length<90){SIM.sv--;PV.push({x:x0+hh+Math.random()*(L-2*hh),y:cy-hh+3,ph:0})}SIM.sv=Math.min(SIM.sv,1);
+ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,240);
+rr(6,cy-36,69,72,14);ctx.fillStyle='rgba(217,160,138,.3)';ctx.fill();
+ctx.setLineDash([4,3]);ctx.lineWidth=1.2;ctx.strokeStyle='#94a3b8';rr(x0,cy-15,95,30,15);ctx.stroke();ctx.setLineDash([]);
+rr(x0,cy-hh,L,2*hh,hh);ctx.fillStyle='rgb('+mix([226,176,156],[150,24,50],V)+')';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#f1e9c9';ctx.stroke();
+const n=8,r=Math.min(1.6+V*4.8,hh*.3),cc='rgb('+mix([246,208,196],[110,8,36],V)+')';
+for(let i=0;i<n;i++)for(let j=-1;j<=1;j++){const cx=x0+hh*.9+(L-1.8*hh)*(i+.5)/n,y=cy+j*hh*.5;ctx.beginPath();ctx.arc(cx,y,r,0,7);ctx.fillStyle=cc;ctx.fill()}
+// tĩnh mạch dưới màng trắng bị ép
+for(let i=0;i<7;i++){const x=x0+hh+(L-2*hh)*(i+.5)/7;ctx.beginPath();ctx.ellipse(x,cy-hh+3.5,5,Math.max(.4,3*(1-comp)),0,0,7);ctx.fillStyle='#3b82f6';ctx.fill()}
+const vw=1+6*(1-.95*comp);ctx.strokeStyle='#3b82f6';ctx.lineCap='round';ctx.lineWidth=vw;ctx.beginPath();ctx.moveTo(x0+L*.7,cy-hh);ctx.lineTo(x0+L*.7,vy);ctx.lineTo(10,vy);ctx.stroke();
+// động mạch
+ctx.strokeStyle='#ef4444';ctx.lineWidth=5+Math.sin(SIM.t*6)*.6;ctx.beginPath();ctx.moveTo(4,cy);ctx.lineTo(x0,cy);ctx.stroke();
+ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x0+L*.88,cy);ctx.stroke();ctx.lineCap='butt';
+// hạt máu
+for(let i=PA.length-1;i>=0;i--){const p=PA[i];if(!p.c){p.x+=dt*(45+90*SIM.Qin);if(p.x>=p.tx){p.c=1;p.y=cy}}else{p.y+=(p.ty-p.y)*Math.min(1,dt*5);p.a-=dt*1.1;if(p.a<=0){PA.splice(i,1);continue}}
+ctx.globalAlpha=p.a;ctx.beginPath();ctx.arc(p.x,p.c?p.y:cy,2.1,0,7);ctx.fillStyle='#ff6b6b';ctx.fill()}
+for(let i=PV.length-1;i>=0;i--){const p=PV[i];if(!p.ph){p.y-=dt*50;if(p.y<=vy)p.ph=1}else{p.x-=dt*(35+60*SIM.Qout);if(p.x<8){PV.splice(i,1);continue}}
+ctx.globalAlpha=1;ctx.beginPath();ctx.arc(p.x,p.ph?vy:p.y,2,0,7);ctx.fillStyle='#93c5fd';ctx.fill()}
+ctx.globalAlpha=1;
+// kích thước
+const dy=cy+hh+16;ctx.strokeStyle='#fb923c';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x0,dy);ctx.lineTo(x0+L,dy);ctx.moveTo(x0,dy-3);ctx.lineTo(x0,dy+3);ctx.moveTo(x0+L,dy-3);ctx.lineTo(x0+L,dy+3);ctx.stroke();
+ctx.fillStyle='#fdba74';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('+'+Math.round((Lf-1)*100)+'% chiều dài',x0+L/2,dy+13);
+ctx.fillStyle='#cbd5e1';ctx.font='9px system-ui';ctx.textAlign='left';
+ctx.fillText('Động mạch hang: máu vào',6,cy+50);ctx.fillText('Tĩnh mạch: máu ra',10,vy-8);ctx.fillText('Ô tròn: các xoang hang',6,232);
+ctx.fillStyle='#e7e1c8';ctx.fillText('Màng trắng',x0+L+4,cy-hh-2);
+if(comp>.35){ctx.fillStyle='#fbbf24';ctx.fillText('Màng trắng ép tĩnh mạch → máu bị giữ lại',x0+10,24)}
+ctx.fillStyle='#94a3b8';ctx.fillText('Nét đứt: kích thước lúc mềm',196,232);
+// sparkline
+hT+=dt;if(hT>.25){hT=0;hist.push([V,SIM.P]);if(hist.length>120)hist.shift()}
+sx.setTransform(2,0,0,2,0,0);sx.clearRect(0,0,360,70);sx.strokeStyle='#334155';sx.strokeRect(.5,.5,359,69);
+[[0,'#fb923c',1],[1,'#f87171',1]].forEach(([k,c])=>{sx.beginPath();hist.forEach((h,i)=>{const v=k?Math.min(1,(h[1]-8)/85):h[0],x=i*3,y=66-v*60;i?sx.lineTo(x,y):sx.moveTo(x,y)});sx.strokeStyle=c;sx.lineWidth=2;sx.stroke()})}
+// ---- thông số và mặt cắt
+const ST=['Mềm','Tiềm tàng','Căng phồng','Cương hoàn toàn','Cứng'];
+function stage(){const V=SIM.V;return V<.08?0:V<.25?1:V<.65?2:V<.93?3:4}
+let lastSt=-1,tm=0;
+const EXT=['Chưa có tín hiệu kích thích: cơ trơn còn co (giao cảm), động mạch hẹp, máu vào bằng máu ra. Kéo thanh “ga” hoặc bấm Bắt đầu kích thích.','Động mạch hang bắt đầu giãn, máu vào tăng nhưng tĩnh mạch vẫn mở nên máu còn thoát ra; kích thước hầu như chưa đổi.','Xoang hang phồng dần vì máu vào nhiều hơn máu ra: dương vật <b>dài ra và to ra</b> thấy rõ so với nét đứt. Tĩnh mạch bắt đầu bị ép.','Màng trắng căng, tĩnh mạch dưới màng trắng bị ép hẹp: máu ra giảm mạnh, máu bị giữ lại, áp lực gần bằng huyết áp tâm thu.','Kích thước gần như đã tối đa; cơ ngồi hang co làm áp lực vượt tâm thu nên dương vật cứng chắc nhất.'];
+function readout(){const {Lf,Df}=geo(),s=stage();$('mS').textContent=ST[s];$('mI').textContent=Math.round(SIM.Qin/1.06*100)+'%';$('mO').textContent=Math.round(SIM.Qout/.4*100)+'%';
+$('mL').textContent='+'+Math.round((Lf-1)*100)+'%';$('mD').textContent='+'+Math.round((Df-1)*100)+'%';$('mV').textContent='×'+(Lf*Df*Df).toFixed(1);$('mP').textContent=Math.round(SIM.P)+' mmHg';
+$('oD').textContent=$('dr').value+'%';$('oB').textContent=$('bk').value+'%';$('oV').textContent=Math.round(SIM.V*100)+'%';if(!handV)$('r0').value=Math.round(SIM.V*100);
+if(s!=lastSt){lastSt=s;$('ex').innerHTML='<b>'+ST[s]+':</b> '+EXT[s]}
+const V=SIM.V,c=SIM.comp,g=V,rb=12+g*32;['bl1','bl2'].forEach(i=>$(i).setAttribute('r',rb));
+['cc1','cc2'].forEach(i=>$(i).setAttribute('fill','rgb('+mix([165,72,60],[225,42,40],V)+')'));
+['vn1','vn2'].forEach(i=>{$(i).setAttribute('ry',3*(1-c)+.3);$(i).setAttribute('rx',9*(1-c)+2)});$('vn3').setAttribute('ry',4*(1-c)+.4);
+$('info2').innerHTML='<b>'+ST[s]+':</b> xoang chứa khoảng '+Math.round(V*100)+'% lượng máu tối đa; tĩnh mạch bị ép khoảng '+Math.round(c*100)+'%; áp lực ~'+Math.round(SIM.P)+' mmHg (minh họa).'}
+$('dr').oninput=$('bk').oninput=readout;
+const r0=$('r0');r0.onpointerdown=()=>handV=true;addEventListener('pointerup',()=>handV=false);r0.oninput=e=>{SIM.V=+e.target.value/100;handV=true};
+$('b1').onclick=()=>{$('dr').value=60;$('bk').value=0};$('b2').onclick=()=>{$('dr').value=0};
+$('b3').onclick=()=>{SIM.speed=SIM.speed==1?3:SIM.speed==3?6:1;$('b3').textContent='Tua nhanh ×'+SIM.speed};
+let last=performance.now();
+function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;SIM.t+=dt;const d=dt*SIM.speed;for(let i=0;i<4;i++)stepSim(d/4);draw(d);tm+=dt;if(tm>.1){tm=0;readout()}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+// ---- các bước 3D
+const steps=[["Não","<b>Não (vỏ não, hệ viền, vùng dưới đồi).</b> Ý nghĩ gợi cảm kích hoạt vỏ não liên hợp, hạch hạnh nhân và vùng trước thị – nhân cạnh não thất (MPOA/PVN). <b>Dopamine, oxytocin, melanocortin</b> tăng (chân ga); <b>serotonin, GABA, opioid nội sinh</b> là các phanh ức chế."],
+["Tủy sống","<b>Đường xuống tủy sống.</b> Tín hiệu đi qua hành tủy tới <b>trung khu giao cảm T11–L2</b> (thần kinh hạ vị) và <b>đối giao cảm S2–S4</b> (thần kinh tạng chậu). Nhân Onuf (S2–S4) điều khiển cơ ngồi hang qua thần kinh thẹn."],
+["Dây hang","<b>Đám rối chậu → thần kinh hang.</b> Sợi sau hạch đi sát tuyến tiền liệt vào thể hang. Đầu tận cùng giải phóng <b>NO</b> (nNOS) và acetylcholine (kích thích nội mô tiết thêm NO qua eNOS)."],
+["Phân tử","<b>NO → sGC → cGMP → PKG.</b> cGMP làm giảm Ca²⁺ nội bào, mở kênh K⁺, ức chế Rho-kinase nên cơ trơn giãn. PDE5 phân hủy cGMP để kết thúc tín hiệu."],
+["Dòng máu","<b>Máu đổ vào và khóa tĩnh mạch.</b> Động mạch hang, động mạch xoắn giãn; xoang hang đầy, căng màng trắng, ép tĩnh mạch nên máu bị giữ lại. Xem mô phỏng ở phần 1."]];
+function setStep(i){[...$('tabs1').children].forEach((b,j)=>b.classList.toggle('on',j==i));$('info1').innerHTML=steps[i][1];if(window.hl)hl(i)}
+steps.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s[0];b.onclick=()=>setStep(i);$('tabs1').appendChild(b)});
+// ---- 3D
+function init3(){
+if(!window.THREE){$('c3').innerHTML='<p style="color:#fff;padding:12px">Không tải được thư viện 3D.</p>';return}
+const el=$('c3'),sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);
+const rd=new THREE.WebGLRenderer({antialias:true,alpha:true});el.appendChild(rd.domElement);
+sc.add(new THREE.AmbientLight(0xffffff,.65));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,5,6);sc.add(dl);
+const G=new THREE.Group();G.rotation.y=Math.PI/2;sc.add(G);
+const mat=c=>new THREE.MeshPhongMaterial({color:c,shininess:50,transparent:true,opacity:.95});
+const head=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),new THREE.MeshPhongMaterial({color:0x94a3b8,transparent:true,opacity:.25}));head.position.set(0,2.9,0);G.add(head);
+const brain=new THREE.Mesh(new THREE.SphereGeometry(.8,24,18),mat(0xf472b6));brain.scale.set(1.1,.85,1);brain.position.set(0,3,0);G.add(brain);
+const hyp=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),mat(0xfacc15));hyp.position.set(0,2.7,.2);G.add(hyp);
+for(let i=0;i<14;i++){const v=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.2,16),mat(0xe5e7eb));v.position.set(0,1.6-i*.27,-.1);G.add(v)}
+const cord=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,3.8,12),mat(0x38bdf8));cord.position.set(0,0,-.1);G.add(cord);
+const lowc=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),mat(0x22d3ee));lowc.position.set(0,-1.8,-.1);G.add(lowc);
+const pts=[[0,2.7,.2],[0,2.1,.05],[0,1.4,-.1],[0,-1.8,-.1],[0,-2.1,.3],[0,-2.4,.75]].map(p=>new THREE.Vector3(...p)),path=new THREE.CatmullRomCurve3(pts);
+const nerve=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(3)),20,.05,8),mat(0xfbbf24));G.add(nerve);
+const pel=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),new THREE.MeshPhongMaterial({color:0xd9a08a,transparent:true,opacity:.3}));pel.position.set(0,-2.45,.65);G.add(pel);
+const root=new THREE.Group();root.position.set(0,-2.4,.75);G.add(root);
+const pen=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,1.4,24).translate(0,.7,0),mat(0xd9a08a));root.add(pen);
+const glans=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),mat(0xc2410c));glans.position.set(0,1.4,0);pen.add(glans);
+const ghost=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,1.4,24).translate(0,.7,0),new THREE.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.4}));root.add(ghost);
+const ps=[];for(let i=0;i<7;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xfff7a8}));p.u=i/7;sc.add(p);ps.push(p)}
+const parts=[[brain,hyp],[cord,lowc],[nerve],[pen],[pen]];
+window.hl=i=>{[brain,hyp,cord,lowc,nerve,pen].forEach(m=>m.material.emissive&&m.material.emissive.setHex(0));parts[i].forEach(m=>m.material.emissive.setHex(0x884400))};hl(0);
+let drag=false,lx=0,auto=false,zoom=1,tx=0;
+el.onpointerdown=e=>{drag=true;lx=e.clientX};addEventListener('pointerup',()=>drag=false);addEventListener('pointermove',e=>{if(drag){G.rotation.y+=(e.clientX-lx)*.01;lx=e.clientX}});
+const cl=z=>Math.max(.6,Math.min(4,z));el.addEventListener('wheel',e=>{e.preventDefault();zoom=cl(zoom*(e.deltaY<0?1.1:.9))},{passive:false});
+$('rot').onclick=()=>{auto=!auto;$('rot').textContent=auto?'⏸ Ngừng quay':'▶ Quay'};$('zi').onclick=()=>zoom=cl(zoom*1.25);$('zo').onclick=()=>zoom=cl(zoom/1.25);
+$('rs3').onclick=()=>{G.rotation.y=Math.PI/2;auto=false;$('rot').textContent='▶ Quay';zoom=1.6;tx=0};
+let base=12;function rs(){const w=el.clientWidth,h=el.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();base=w<500?15:12}rs();addEventListener('resize',rs);
+const C0=new THREE.Color(0xd9a08a),C1=new THREE.Color(0xe11d48);
+(function loop(){requestAnimationFrame(loop);if(!drag&&auto)G.rotation.y+=.004;
+const {g,Lf,Df,rig}=geo();pen.scale.set(Df,Lf,Df);pen.material.color.copy(C0).lerp(C1,SIM.V);root.rotation.x=Math.PI*(.96-.63*rig);
+cam.position.set(tx,-.2,base/zoom);cam.lookAt(tx,-.6,0);
+ps.forEach(p=>{p.u=(p.u+.0035)%1;const q=path.getPoint(p.u);G.localToWorld(q);p.position.copy(q)});rd.render(sc,cam)})()}
+try{init3()}catch(e){$('c3').innerHTML='<p style="color:#fff;padding:12px">WebGL không khả dụng trên thiết bị này.</p>'}
+setStep(0);setTimeout(()=>{const b=$('rs3');if(b)b.click()},50);
+// ---- chuỗi phân tử
+const ch=["Ý nghĩ gợi cảm → vỏ não, hạch hạnh nhân, MPOA/PVN (dopamine↑, oxytocin↑)","Tủy sống S2–S4 (đối giao cảm) + T11–L2 (giao cảm); trương lực giao cảm giảm","Thần kinh hang giải phóng NO và ACh; nội mô tiết thêm NO","NO → sGC → cGMP ↑ → PKG → Ca²⁺ ↓, Rho-kinase ↓","Cơ trơn giãn: động mạch hang, động mạch xoắn mở, xoang hang giãn","Máu đổ vào và bị giữ lại: xoang phồng, dương vật dài ra và to ra, màng trắng ép tĩnh mạch → cương"];
+const cn=$('chain');ch.forEach((c,i)=>{if(i)cn.insertAdjacentHTML('beforeend','<div class="arrow">▼</div>');cn.insertAdjacentHTML('beforeend','<div class="node" id="n'+i+'">'+(i+1)+'. '+c+'</div>')});
+let busy=false;$('play3').onclick=()=>{if(busy)return;busy=true;document.querySelectorAll('.node').forEach(n=>n.classList.remove('on'));let i=0;const t=setInterval(()=>{$('n'+i).classList.add('on');if(++i>=ch.length){clearInterval(t);busy=false}},900)};
+// ---- quiz
+const Q=[["Vì sao dương vật to dần lên khi cương?",["Cơ bắp trong dương vật phình ra","Máu vào nhiều hơn máu ra nên máu đọng lại trong các xoang hang","Mỡ trong dương vật tăng lên"],1,"Động mạch giãn tăng máu vào, màng trắng ép tĩnh mạch giảm máu ra."],["Sau khi màng trắng căng hết cỡ, điều gì tăng thêm?",["Kích thước tăng gấp đôi","Áp lực trong hang, nghĩa là độ cứng","Dòng máu tĩnh mạch ra"],1,"Màng trắng giới hạn mức nở; máu thêm vào chủ yếu làm tăng áp lực."],["Thuốc ức chế PDE5 hoạt động thế nào?",["Làm cGMP tồn tại lâu hơn","Tạo ra NO","Co tĩnh mạch"],0,"Chúng ngăn phân hủy cGMP, không tự tạo ra cương."]];
+const qd=$('quiz');Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.classList.add(i==q[2]?'ok':'no');if(!d.querySelector('.ex'))d.insertAdjacentHTML('beforeend','<div class="note ex">'+q[3]+'</div>')};d.appendChild(b)});qd.appendChild(d)});
+</script></body></html>
