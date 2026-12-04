@@ -14,12 +14,14 @@
 <link rel="stylesheet" href="assets/style.css">
 </head><body>
 <header class="top"><a href="index.html"><span class="lg">?</span>Tò Mò Một Tí</a>
- <nav><a href="#bai-viet">Loạt 1</a><a href="#loat-2">Loạt 2</a><a href="#hoi">Gửi câu hỏi</a></nav></header>
+ <nav><a href="hoi-dap.html">Hỏi đáp</a><a href="#bai-viet">Loạt 1</a><a href="#loat-2">Loạt 2</a><a href="#hoi">Gửi câu hỏi</a></nav></header>
 
 <section class="hero">
  <h1>Câu hỏi nào<br><em>cũng đáng được trả lời.</em></h1>
  <p>Mỗi bài bắt đầu bằng một câu hỏi, dù nghe có vẻ ngớ ngẩn. Bạn đoán, đọc, thử tay, rồi mang về một điều dùng được và một câu hỏi mới.</p>
- <a class="btn" href="#bai-viet">Bắt đầu tò mò</a><a class="btn o" href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">▶ Kênh YouTube</a>
+ <form class="tim" action="hoi-dap.html" data-live="#kq" role="search"><input name="q" type="search" placeholder="Gõ điều bạn tò mò: trứng, muối, cà phê…" autocomplete="off" aria-label="Tìm câu hỏi"><button>Tìm</button></form>
+ <div class="kq" id="kq" aria-live="polite"></div>
+ <a class="btn" href="hoi-dap.html">Xem tất cả câu hỏi</a><a class="btn o" href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">▶ Kênh YouTube</a>
 </section>
 
 <div class="jn"><div><span>🤔</span>Tò mò</div><div><span>🔍</span>Khám phá</div><div><span>🛠️</span>Thử tay</div><div><span>🌱</span>Mang về</div></div>
@@ -35,7 +37,18 @@
  </ol>
 </div>
 
-<h2 id="moi">Mới nhất · Hỏi vui</h2>
+<h2 id="moi">Hỏi đáp mới nhất</h2>
+<!--MOI-NHAT-->
+<a class="card" href="bai/vo-trung.html"><div class="em">🧪</div><div><div class="q">Vỏ trứng có thể làm được gì?</div><div class="s">Mỗi quả trứng để lại một lớp vỏ. Vỏ trứng gần như toàn là canxi cacbonat, cùng chất với đá vôi và phấn viết bảng.</div></div></a>
+<a class="card" href="bai/trung-va-yen.html"><div class="em">🪺</div><div><div class="q">Trứng gà và tổ yến: cái nào bổ hơn?</div><div class="s">Tổ yến từ lâu được coi là món &quot;thượng hạng&quot;, hay dùng làm quà biếu. Còn quả trứng thì nhà nào cũng có.</div></div></a>
+<a class="card" href="bai/soi-long.html"><div class="em">🔍</div><div><div class="q">Sợi lông này, sao ai nhìn cũng biết nó từ đâu?</div><div class="s">Một sợi lông xoăn trên nền trắng, ai nhìn cũng đoán ra nó từ đâu. Vì sao? Cơ thể có mấy loại lông, vì sao lông dài, ngắn, thẳng, xoăn. Có mi</div></div></a>
+<a class="card" href="bai/nuoc-may-cafe.html"><div class="em">☕</div><div><div class="q">Nước cho máy pha cà phê có gì đặc biệt?</div><div class="s">Một ly espresso gần như toàn là nước. Vì thế nước nào thì vị cà phê đó.</div></div></a>
+<a class="card" href="bai/ngu-coc-an-sang.html"><div class="em">🥣</div><div><div class="q">Mấy loại &quot;chip&quot; ăn sáng là gì, ăn sao cho đủ chất?</div><div class="s">Mấy hũ &quot;chip&quot; ở quầy ăn sáng khách sạn là ngũ cốc ăn sáng. Có vài kiểu chính:</div></div></a>
+<a class="card" href="bai/bo-long-do.html"><div class="em">🍳</div><div><div class="q">Ăn trứng mà bỏ lòng đỏ: đúng hay sai?</div><div class="s">Nhiều người ăn trứng nhưng gạt lòng đỏ sang một bên, vì nghe nói lòng đỏ nhiều cholesterol, hại tim.</div></div></a>
+<!--/MOI-NHAT-->
+<a class="btn o" href="hoi-dap.html">Xem tất cả câu hỏi →</a>
+
+<h2>Hỏi vui</h2>
 <a class="card" href="bai/soi-long.html"><div class="em">🔍</div><div>
  <div class="q">Sợi lông này, sao ai nhìn cũng biết nó từ đâu?</div>
  <div class="s">Không cần pháp y vẫn phá được án. Cơ thể có mấy loại lông, vì sao dài, ngắn, thẳng, xoăn?</div>
@@ -98,4 +111,5 @@
  <a href="https://www.youtube.com/@tomomottivn" target="_blank" rel="noopener">YouTube @tomomottivn</a><br>
  Chính xác trước, vui sau: bài nào cũng ghi nguồn và nói rõ chỗ đã đơn giản hoá.
 </footer>
+<script src="assets/tim.js" data-root=""></script>
 </body></html>

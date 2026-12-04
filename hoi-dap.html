@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hỏi đáp · Tò Mò Một Tí</title>
+<meta name="description" content="Tất cả câu hỏi bạn đọc gửi về Tò Mò Một Tí: tìm theo từ khoá, lọc theo chủ đề. Mỗi câu hỏi là một bài có minh hoạ tương tác và nguồn tham khảo.">
+<meta property="og:title" content="Hỏi đáp · Tò Mò Một Tí">
+<meta property="og:url" content="https://tomomotti.com/hoi-dap.html">
+<meta property="og:image" content="https://tomomotti.com/assets/img/og-trang-chu.png">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><a href="index.html"><span class="lg">?</span>Tò Mò Một Tí</a><nav><a href="hoi-dap.html">Hỏi đáp</a><a href="index.html#hoi">Gửi câu hỏi</a></nav></header>
+<section class="hero" style="padding-bottom:0">
+ <h1>Hỏi đáp</h1>
+ <p>Gõ điều bạn đang thắc mắc, không cần dấu. Ví dụ: <i>trung</i>, <i>muoi</i>, <i>ca phe</i>.</p>
+ <form class="tim" id="f" role="search"><input id="q" name="q" type="search" placeholder="Bạn tò mò điều gì?" autocomplete="off" aria-label="Tìm câu hỏi"><button>Tìm</button></form>
+</section>
+<div class="chips" id="cats"></div>
+<div class="dem" id="dem"></div>
+<div class="kq" id="ds"></div>
+<button class="btn o" id="more" hidden type="button">Xem thêm</button>
+<div class="box hi">Chưa thấy câu bạn cần? <a href="https://www.facebook.com/groups/tomomottivn" target="_blank" rel="noopener">Gửi câu hỏi vào Nhóm Tò Mò Một Tí</a>. Câu hỏi kèm một tấm ảnh chụp thật càng dễ thành bài.</div>
+<footer><b>Tò Mò Một Tí</b> · Câu hỏi nào cũng đáng được trả lời<br>Bài viết để tìm hiểu, không thay cho chẩn đoán hay lời khuyên của bác sĩ. Tò Mò Một Tí không phải trang của BS Trần Văn Phúc.</footer>
+<script src="assets/tim.js" data-root=""></script>
+<script>
+(function(){var P=new URLSearchParams(location.search),q=document.getElementById('q'),cat=P.get('c')||'',lim=20,R=[];
+q.value=P.get('q')||'';
+function show(){var ds=document.getElementById('ds'),m=document.getElementById('more');
+ ds.innerHTML=R.slice(0,lim).map(function(b){return TMMT.card(b,q.value)}).join('')||'<div class="none">Chưa có bài nào khớp. Thử từ khác, hoặc gửi câu hỏi vào Nhóm.</div>';
+ m.hidden=R.length<=lim;document.getElementById('dem').textContent=R.length+' câu hỏi'+(cat?' · '+cat:'')+(q.value?' · khớp “'+q.value+'”':'')}
+function run(){TMMT.ready(function(j){R=TMMT.tim(q.value,cat);lim=20;show();
+ var u=new URLSearchParams();if(q.value)u.set('q',q.value);if(cat)u.set('c',cat);history.replaceState(null,'','?'+u.toString())})}
+TMMT.ready(function(j){var c=document.getElementById('cats'),n={};j.bai.forEach(function(b){n[b.c]=(n[b.c]||0)+1});
+ c.innerHTML='<button data-c="">Tất cả <small>'+j.bai.length+'</small></button>'+j.chu_de.map(function(k){return '<button data-c="'+k+'">'+k+' <small>'+n[k]+'</small></button>'}).join('');
+ function on(){[].forEach.call(c.children,function(b){b.classList.toggle('on',b.dataset.c===cat)})}on();
+ c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.c;on();run()});run()});
+q.addEventListener('input',run);document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();run()});
+document.getElementById('more').addEventListener('click',function(){lim+=20;show()});})();
+</script>
+</body></html>
