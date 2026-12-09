@@ -19,7 +19,8 @@
 .court{border-radius:12px;background:linear-gradient(#eef6ff,#eef6ff 88%,#5aa469 88%)}
 .fr-t{font-weight:700;margin:8px 0 2px}.fr-d{font-size:15px;color:var(--mu);min-height:3.2em}
 .lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:6px}.lgd span:before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle;background:var(--c)}
-#bone3d{width:100%;height:360px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fffdf6,#efe6d2);touch-action:none;cursor:grab}
+.b3{position:relative}.b3 .zb{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}.b3 .zb button{width:38px;height:38px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.92);color:#2a1a66;font:800 20px system-ui;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}.b3 .zb button.sm{font-size:15px}
+#bone3d{width:100%;height:300px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 40%,#fffdf6,#efe6d2);touch-action:none;cursor:grab}
 #bone3d:active{cursor:grabbing}
 .dual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .dual div{background:var(--hi);border-radius:10px;padding:8px 10px;font-size:13px}
@@ -103,8 +104,8 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
 
 <div class="kick">④ Thử tay: Xoay khúc xương đùi 3D</div>
 <div class="box">
-<b>Kéo trên hình để xoay xương. Kéo thanh "Lực vặn" và đổi loại xương để xem lúc nào xương nứt.</b>
-<canvas id="bone3d" width="700" height="360" aria-label="Mô hình 3D xương đùi có thể xoay, bị vặn và nứt xoắn ốc"></canvas>
+<b>Kéo trên hình để xoay xương, bấm ＋ / － (hoặc chụm hai ngón) để phóng to, thu nhỏ. Kéo thanh "Lực vặn" và đổi loại xương để xem lúc nào xương nứt.</b>
+<div class="b3"><canvas id="bone3d" width="700" height="300" aria-label="Mô hình 3D xương đùi có thể xoay, bị vặn và nứt xoắn ốc"></canvas><div class="zb"><button type="button" id="z-in" aria-label="Phóng to">＋</button><button type="button" id="z-out" aria-label="Thu nhỏ">－</button><button type="button" id="z-rs" class="sm" aria-label="Về mặc định">⟲</button></div></div>
 <div class="seg" id="bq"><button class="on" data-q="100">Xương khoẻ</button><button data-q="72">Thiếu xương</button><button data-q="50">Loãng xương</button><button data-q="32">Có tổn thương sẵn</button></div>
 <div class="ctl"><span>Lực vặn</span><input type="range" id="tq" min="0" max="120" step="1" value="0"><span id="tqv">0</span></div>
 <div class="dual"><div><b id="o-st">0%</b>lực vặn so với sức chịu</div><div><b id="o-cx">Dày</b>lớp vỏ xương (hình lát cắt góc phải)</div></div>
@@ -257,7 +258,7 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
 <li>NIH Office of Dietary Supplements. Calcium – Fact sheet for consumers <a href="https://ods.od.nih.gov/factsheets/Calcium-Consumer/" target="_blank" rel="noopener">ods.od.nih.gov</a></li>
 </ol>
 
-<div class="disc">⚠️ <b>Lưu ý:</b> Bài viết để tìm hiểu, không chẩn đoán cho người bị nạn trong sự việc và không thay cho thăm khám của bác sĩ chấn thương chỉnh hình. Nghi gãy xương: giữ nguyên tư thế và gọi 115. Muốn biết xương mình có loãng không, hãy hỏi bác sĩ về đo mật độ xương. Tò Mò Một Tí <b>không phải trang của BS Trần Văn Phúc</b> và bài viết không do bác sĩ duyệt.</div>
+<div class="disc">⚠️ <b>Lưu ý:</b> Bài viết để tìm hiểu, không chẩn đoán cho người bị nạn trong sự việc và không thay cho thăm khám của bác sĩ chấn thương chỉnh hình. Nghi gãy xương: giữ nguyên tư thế và gọi 115. Muốn biết xương mình có loãng không, hãy hỏi bác sĩ về đo mật độ xương. Bài viết không do bác sĩ duyệt.</div>
 
 <div class="box hi">💬 <b>Bạn chơi pickleball bao lâu rồi, có khởi động không?</b> Kể trong <a href="https://www.facebook.com/groups/tomomottivn" target="_blank" rel="noopener">Nhóm Tò Mò Một Tí</a>, hoặc gửi ảnh một câu hỏi mới.
  <div class="share"><button class="btn o" data-share>🔗 Chia sẻ bài này</button></div></div>
@@ -340,11 +341,11 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
  var cv=document.getElementById('bone3d'),cx=cv.getContext('2d');
  var dpr=Math.min(2,window.devicePixelRatio||1),W,H;
  function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
- var yaw=0.5,pitch=-0.15,tq=0,cap=100,auto=true;
+ var yaw=0.5,pitch=-0.15,tq=0,cap=100,auto=true,zoom=1;
  /* điểm 3D: trục y dọc xương (lên trên), x sang trong, z ra trước */
  function prj(p){var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   var x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];var y2=y*cp-z*sp,z2=y*sp+z*cp;
-  var s=Math.min(W,H*1.6)/6.2,f=6/(6-z2*0.4);return [W*0.42+x*s*f,H*0.5-y2*s*f,z2];}
+  var s=Math.min(H*0.8/5,W*0.55/2.2)*zoom,f=6/(6-z2*0.4);return [W*0.45+(x-0.38)*s*f,H*0.5-(y2-0.15)*s*f,z2];}
  function shaftR(y){return 0.34+0.10*Math.pow(Math.abs(y)/1.6,3);}
  function surf(){ /* trả về danh sách tứ giác thân xương */
   var q=[],NY=26,NT=28,tw=tq/120*1.2;
@@ -371,7 +372,7 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
   var d=Math.abs((nx*light[0]+n[1]*light[1]+nz*light[2])/l);return 0.45+0.55*d;}
  function draw(){
   cx.clearRect(0,0,W,H);
-  var Q=surf().concat(neck(),ball([0.95,2.2,0],0.42),ball([0.42,1.5,0.05],0.2),ball([0.22,-1.95,0.05],0.36),ball([-0.24,-1.95,0.05],0.36));
+  var Q=surf().concat(neck(),ball([0.95,2.2,0],0.42),ball([0.02,1.52,0],0.37),ball([0.42,1.5,0.05],0.2),ball([0.22,-1.95,0.05],0.36),ball([-0.24,-1.95,0.05],0.36));
   var ratio=tq/cap,broken=ratio>=1;
   Q.forEach(function(q){q.p=q.pts.map(prj);q.z=(q.p[0][2]+q.p[1][2]+q.p[2][2]+q.p[3][2])/4;});
   Q.sort(function(a,b){return a.z-b.z});
@@ -399,12 +400,12 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
   var hp=prj([0.95,2.65,0]);cx.textAlign="right";cx.fillText("chỏm xương đùi",hp[0]+30,hp[1]-4);cx.textAlign="start";
   var kp=prj([0,-2.45,0]);cx.fillText('đầu gối',kp[0]-22,Math.min(H-6,kp[1]+14));
   /* lát cắt vỏ xương */
-  var R=44,ox=W-62,oy=64,th=cap>=100?16:cap>=72?11:cap>=50?6:4;
+  var R=32,ox=W-46,oy=48,th=cap>=100?16:cap>=72?11:cap>=50?6:4;
   cx.fillStyle='rgba(255,255,255,.8)';cx.beginPath();cx.arc(ox,oy,R+10,0,7);cx.fill();
   cx.fillStyle='#e9d9b0';cx.beginPath();cx.arc(ox,oy,R,0,7);cx.fill();
   cx.fillStyle=cap>=50?'#f7d7c4':'#f3c6b0';cx.beginPath();cx.arc(ox,oy,R-th,0,7);cx.fill();
   if(cap<=32){cx.fillStyle='#b45309';cx.beginPath();cx.ellipse(ox+R-th-2,oy+6,10,7,0,0,7);cx.fill();}
-  cx.fillStyle='#2a1a66';cx.font='700 11px system-ui';cx.textAlign='center';cx.fillText('lát cắt thân xương',ox,oy+R+22);cx.textAlign='start';
+  cx.fillStyle='#2a1a66';cx.font='700 11px system-ui';cx.textAlign='center';cx.fillText('lát cắt',ox,oy+R+20);cx.fillText('thân xương',ox,oy+R+33);cx.textAlign='start';
  }
  function upd(){
   var ratio=tq/cap;document.getElementById('tqv').textContent=tq;
@@ -421,9 +422,16 @@ table.pc{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}table.
  document.getElementById('tq').addEventListener('input',function(){tq=+this.value;auto=false;upd();});
  document.getElementById('bq').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});cap=+b.dataset.q;upd();});
  var drag=null;
- cv.addEventListener('pointerdown',function(e){drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId);});
- cv.addEventListener('pointermove',function(e){if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(-0.8,Math.min(0.8,drag[3]+(e.clientY-drag[1])*0.006));draw();});
- cv.addEventListener('pointerup',function(){drag=null;});
+ var pts={},pd=0,z0=1;
+ cv.addEventListener('pointerdown',function(e){pts[e.pointerId]=[e.clientX,e.clientY];drag=[e.clientX,e.clientY,yaw,pitch];auto=false;cv.setPointerCapture(e.pointerId);var k=Object.keys(pts);if(k.length===2){pd=Math.hypot(pts[k[0]][0]-pts[k[1]][0],pts[k[0]][1]-pts[k[1]][1]);z0=zoom;drag=null;}});
+ cv.addEventListener('pointermove',function(e){if(pts[e.pointerId])pts[e.pointerId]=[e.clientX,e.clientY];var k=Object.keys(pts);if(k.length===2&&pd){var d=Math.hypot(pts[k[0]][0]-pts[k[1]][0],pts[k[0]][1]-pts[k[1]][1]);setZ(z0*d/pd);return;}if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(-0.8,Math.min(0.8,drag[3]+(e.clientY-drag[1])*0.006));draw();});
+ cv.addEventListener('pointerup',function(e){drag=null;delete pts[e.pointerId];pd=0;});
+ cv.addEventListener('pointercancel',function(e){drag=null;delete pts[e.pointerId];pd=0;});
+ function setZ(z){zoom=Math.max(0.6,Math.min(2.6,z));auto=false;draw();}
+ document.getElementById('z-in').addEventListener('click',function(){setZ(zoom*1.25);});
+ document.getElementById('z-out').addEventListener('click',function(){setZ(zoom/1.25);});
+ document.getElementById('z-rs').addEventListener('click',function(){yaw=0.5;pitch=-0.15;setZ(1);});
+ cv.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();setZ(zoom*(e.deltaY<0?1.1:1/1.1));},{passive:false});
  window.addEventListener('resize',function(){size();draw();});
  size();upd();
  (function spin(){if(auto){yaw+=0.006;draw();requestAnimationFrame(spin);}})();
