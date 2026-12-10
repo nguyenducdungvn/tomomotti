@@ -15,3 +15,9 @@ document.querySelectorAll('[data-share]').forEach(function (b) {
     try { navigator.clipboard.writeText(d.url); b.textContent = '✔ Đã chép link'; } catch (e) { prompt('Chép link này:', d.url); }
   });
 });
+// Bộ đếm truy cập: tự nạp assets/dem.js cạnh tệp này, để mọi bài (kể cả bài mới) đều có mà không phải sửa từng trang
+(function () {
+  var me = document.currentScript; if (!me || window.__tmmtDem) return;
+  var s = document.createElement('script'); s.src = me.src.replace(/site\.js(\?.*)?$/, 'dem.js'); s.defer = true;
+  document.head.appendChild(s);
+})();

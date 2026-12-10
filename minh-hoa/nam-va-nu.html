@@ -204,4 +204,5 @@ let busy=false;$('pl2').onclick=()=>{if(busy)return;busy=true;document.querySele
 // quiz
 const Q=[['Phần nào của cơ chế gần như giống hệt ở hai giới?',['Màng bao quanh mô cương','Đường thần kinh não → tủy T11–L2, S2–S4 → NO/cGMP','Nguồn gốc dịch tiết'],1,'Đường điều khiển giống nhau; khác ở mô đích và chất tiết.'],['Dịch bôi trơn âm đạo chủ yếu là gì?',['Dịch thấm từ huyết tương','Nhầy của tuyến Bartholin','Nước tiểu'],0,'Sung huyết làm huyết tương thấm qua biểu mô.'],['Điều gì quyết định chênh lệch thời gian giữa hai giới?',['Tốc độ dây thần kinh','Bước hóa học và mạch máu phía sau','Chiều dài tủy sống'],1,'Dẫn truyền thần kinh chỉ mất vài chục đến vài trăm mili-giây; nút thắt nằm ở bước giãn mạch và làm đầy.']];
 const qd=$('quiz');Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.classList.add(i==q[2]?'ok':'no');if(!d.querySelector('.ex'))d.insertAdjacentHTML('beforeend','<div class="note ex">'+q[3]+'</div>')};d.appendChild(b)});qd.appendChild(d)});
-</script></body></html>
+</script><script src="../assets/dem.js" defer></script>
+</body></html>

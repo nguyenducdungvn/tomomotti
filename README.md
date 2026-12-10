@@ -8,6 +8,8 @@ Trang web tĩnh (HTML, CSS, JS thuần, không cần build) của **Tò Mò Mộ
   - `bam-phim.html`, `con-chuot.html`, `noi-alo.html` (Loạt 1 · Tín hiệu đi đâu?)
 - `minh-hoa/`: minh họa tương tác đầy đủ (Hành trình của một phím bấm, của một cuộc gọi)
 - `assets/style.css`, `assets/site.js`: kiểu dáng và tương tác dùng chung
+- `assets/kho.js`: khối Kho câu hỏi trên trang chủ (thống kê, chủ đề, đọc nhanh)
+- `assets/dem.js` + `supabase/thiet-lap.sql`: bộ đếm truy cập, đang online, đang xem (xem `docs/bo-dem-truy-cap.md`)
 - `CNAME`: tên miền tomomotti.com (DNS trên Cloudflare: 4 bản ghi A về GitHub Pages, www là CNAME về nguyenducdungvn.github.io, tắt proxy)
 
 ## Thêm bài mới

@@ -151,4 +151,5 @@ document.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{lv=+b.dataset.
 document.querySelectorAll('#cn button').forEach(b=>b.onclick=()=>{cn=b.dataset.v;document.querySelectorAll('#cn button').forEach(x=>x.classList.toggle('on',x==b));render()});
 $('#k').addEventListener('input',e=>{const v=[...e.target.value];e.target.value='';if(!v.length)return;ch=v[v.length-1];stop();st=0;render();$('#pl').click()});
 render();
-</script></body></html>
+</script><script src="../assets/dem.js" defer></script>
+</body></html>

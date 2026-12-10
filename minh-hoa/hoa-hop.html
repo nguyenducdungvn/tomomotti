@@ -156,4 +156,5 @@ document.querySelectorAll('#tb input').forEach(c=>c.onchange=bf);bf();
 // quiz
 const Q=[["Vì sao “bên nhanh” nên làm người giữ nhịp?",["Để người chậm bắt kịp bằng cách giảm phanh và tăng ga","Để người nhanh dừng hẳn","Vì cơ thể hai giới giống hệt nhau"],0,"Kéo dài khởi động giúp hai đường cong gặp nhau."],["Điều nào mô tả đúng ham muốn đáp ứng?",["Chỉ xuất hiện khi tự nhiên thấy thèm","Xuất hiện sau khi bối cảnh và kích thích phù hợp","Luôn chứng tỏ tình cảm đã hết"],1,"Ham muốn có thể đến sau khi đã bắt đầu thân mật phù hợp."],["Khi người vợ bị khô, điều hợp lý nhất là gì?",["Kết luận cô ấy không muốn","Tìm nguyên nhân, dành thêm thời gian, dùng chất bôi trơn phù hợp, khám nếu kéo dài","Bỏ qua"],1,"Khô thường do nhiều yếu tố và có cách xử trí cụ thể."]];
 Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.classList.add(i==q[2]?'ok':'no');if(!d.querySelector('.ex'))d.insertAdjacentHTML('beforeend','<div class="note ex">'+q[3]+'</div>')};d.appendChild(b)});$('quiz').appendChild(d)});
-</script></body></html>
+</script><script src="../assets/dem.js" defer></script>
+</body></html>
