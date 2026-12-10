@@ -26,3 +26,11 @@ Chạy trong SQL Editor:
 ```sql
 select duong_dan, so_luot from luot_xem order by so_luot desc limit 20;
 ```
+
+## Trạng thái (11/12/2026)
+
+- Supabase: tổ chức **NDD Media** (gói Free), dự án **tomomotti**, mã `xfjvdtutrlephoomfjhk`, máy chủ Sydney (ap-southeast-2). Đăng nhập bằng GitHub (nddzungx@gmail.com).
+- Đã chạy `supabase/thiet-lap.sql`; đã điền SB_URL và khoá publishable vào `assets/dem.js`.
+- Mật khẩu cơ sở dữ liệu do Supabase tự sinh, không lưu ở đâu; cần thì vào Database → Settings để đặt lại.
+- Lưu ý gói Free: dự án bị tạm dừng nếu ~1 tuần gần như không có lượt truy cập (vào dashboard bấm Resume là chạy lại, dữ liệu vẫn còn); tối đa 200 kết nối realtime cùng lúc.
+- Phương án dự phòng nếu muốn gom về một chỗ: Cloudflare Workers + Durable Objects (gói Free) — chỉ cần viết lại `assets/dem.js`.

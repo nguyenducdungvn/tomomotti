@@ -2,8 +2,8 @@
 // Máy chủ: Supabase (bảng + hàm trong supabase/thiet-lap.sql, "đang online" dùng Realtime Presence, không lưu gì).
 // Chưa điền SB_URL và SB_KEY thì tệp này không làm gì, trang vẫn chạy bình thường.
 (function () {
-  var SB_URL = '';   // vd https://abcdxyz.supabase.co
-  var SB_KEY = '';   // khoá công khai (publishable / anon key), không phải khoá service_role
+  var SB_URL = 'https://xfjvdtutrlephoomfjhk.supabase.co';   // vd https://abcdxyz.supabase.co
+  var SB_KEY = 'sb_publishable_i8mGVXf5TtDdsKdHHlnIdw_1sMCh6s9';   // khoá công khai (publishable / anon key), không phải khoá service_role
   if (!SB_URL || !SB_KEY || window.__tmmtDem) return;
   window.__tmmtDem = 1;
 
