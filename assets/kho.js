@@ -3,7 +3,7 @@
 // Dữ liệu: data/hoi-dap.json (tools/lap-muc-luc.py tạo), đọc qua window.TMMT của assets/tim.js.
 (function () {
   var box = document.getElementById('kho'); if (!box || !window.TMMT) return;
-  var EM = { 'Ăn uống': '🍜', 'Cơ thể người': '🫀', 'Đời sống': '🏠', 'Đồ vật quanh ta': '🧺', 'Công nghệ': '💻',
+  var EM = { 'Ăn uống': '🍜', 'Cơ thể người': '🧠', 'Đời sống': '🏠', 'Đồ vật quanh ta': '🧺', 'Công nghệ': '💻',
     'Sức khoẻ': '🩺', 'Cơ thể khi yêu': '💞', 'Thiên nhiên': '🌿', 'Thể thao': '⚽' };
   var BUOC = 10;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
