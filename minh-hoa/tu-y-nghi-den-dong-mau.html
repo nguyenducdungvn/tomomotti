@@ -285,4 +285,5 @@ let busy=false;$('play3').onclick=()=>{if(busy)return;busy=true;document.querySe
 // ---- quiz
 const Q=[["Vì sao dương vật to dần lên khi cương?",["Cơ bắp trong dương vật phình ra","Máu vào nhiều hơn máu ra nên máu đọng lại trong các xoang hang","Mỡ trong dương vật tăng lên"],1,"Động mạch giãn tăng máu vào, màng trắng ép tĩnh mạch giảm máu ra."],["Sau khi màng trắng căng hết cỡ, điều gì tăng thêm?",["Kích thước tăng gấp đôi","Áp lực trong hang, nghĩa là độ cứng","Dòng máu tĩnh mạch ra"],1,"Màng trắng giới hạn mức nở; máu thêm vào chủ yếu làm tăng áp lực."],["Thuốc ức chế PDE5 hoạt động thế nào?",["Làm cGMP tồn tại lâu hơn","Tạo ra NO","Co tĩnh mạch"],0,"Chúng ngăn phân hủy cGMP, không tự tạo ra cương."]];
 const qd=$('quiz');Q.forEach(q=>{const d=document.createElement('div');d.className='q';d.innerHTML='<b>'+q[0]+'</b>';q[1].forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{b.classList.add(i==q[2]?'ok':'no');if(!d.querySelector('.ex'))d.insertAdjacentHTML('beforeend','<div class="note ex">'+q[3]+'</div>')};d.appendChild(b)});qd.appendChild(d)});
-</script></body></html>
+</script><script src="../assets/dem.js" defer></script>
+</body></html>
