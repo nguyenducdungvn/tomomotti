@@ -95,4 +95,5 @@ function up(){var d=+$('ncD').value,x=+$('ncX').value,n=$('ncN').checked,p=+$('n
 var sc=(d<10?1:d<=22.5?0:-1)+(x>=6?1:x>=3?0:-1)+(n?1:0),t=sc>=2?'🟢 Lựa chọn tốt':sc>=0?'🟡 Tạm được, ăn kèm sữa chua, trái cây':'🔴 Giống bánh kẹo hơn bữa sáng';
 $('ncOut').innerHTML='<b>'+t+'</b><br>Mỗi lần ăn '+p+' g: '+f(d*p/100)+' g đường (≈ '+f(d*p/400)+' thìa cà phê), '+f(x*p/100)+' g chất xơ (≈ '+Math.round(x*p/100/25*100)+'% nhu cầu chất xơ cả ngày).'}
 ['ncD','ncX','ncN','ncP'].forEach(function(i){$(i).addEventListener('input',up)});up()})();</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9e5be053a26497c9c528f2cbf775cef"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

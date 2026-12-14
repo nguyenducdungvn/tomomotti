@@ -96,4 +96,5 @@ else msg='Với người có bệnh nền, số trứng phù hợp tuỳ xét ng
 box.insertAdjacentHTML('afterend','');document.getElementById('qtOut').innerHTML='<b>Tuần này: '+t+' quả</b> (trung bình '+(t/7).toFixed(1).replace('.',',')+' quả/ngày)<br>'+msg}
 box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;c[i]=(c[i]+1)%6;draw()});
 document.getElementById('qtSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;m=+b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});draw()});draw()})();</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9e5be053a26497c9c528f2cbf775cef"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

@@ -95,4 +95,5 @@ function up(){var pe=+$('ty1').value||1,py=+$('ty2').value||1,g=+$('ty3').value|
 $('tyOut').innerHTML='<div class="br"><span>🥚 Trứng</span><div class="meter"><i style="width:'+(100*a/m)+'%"></i></div><b>'+a.toFixed(2).replace('.',',')+' g</b></div><div class="br"><span>🪺 Yến</span><div class="meter"><i style="width:'+(100*b/m)+'%;background:#f5b301"></i></div><b>'+b.toFixed(2).replace('.',',')+' g</b></div><p class="cap" style="margin:0">Số gam đạm mua được với mỗi 1.000 đồng.</p>';
 $('tyMsg').textContent='1 chén yến có khoảng '+dy.toFixed(1).replace('.',',')+' g đạm, bằng '+(dy/de).toFixed(1).replace('.',',')+' quả trứng. Cùng số tiền, trứng cho nhiều đạm gấp '+Math.round(a/(b||1e-9))+' lần.'}
 ['ty1','ty2','ty3'].forEach(function(i){$(i).addEventListener('input',up)});up()})();</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9e5be053a26497c9c528f2cbf775cef"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>

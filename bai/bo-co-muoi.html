@@ -92,4 +92,5 @@ function up(){var g=+$('bmG').value,s=g*p/100;$('bmGv').textContent=g+' g'+(g?' 
 $('bmBar').style.width=Math.min(100,s/5*100)+'%';$('bmMsg').textContent='Bằng '+Math.round(s/5*100)+'% mức muối cả ngày.'}
 $('bmSeg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;p=+b.dataset.v;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});up()});
 $('bmG').addEventListener('input',up);up()})();</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9e5be053a26497c9c528f2cbf775cef"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
