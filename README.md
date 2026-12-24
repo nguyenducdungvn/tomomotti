@@ -14,6 +14,7 @@ Trang web tĩnh (HTML, CSS, JS thuần, không cần build) của **Tò Mò Mộ
 
 ## Thêm bài mới
 Sao chép một file trong `bai/`, đổi nội dung, rồi thêm một thẻ `<a class="card">` vào `index.html`.
+Nhớ đổi thẻ `<link rel="canonical">` trong `<head>` thành đúng địa chỉ bài (https://tomomotti.com/bai/ten-bai.html) và thêm bài vào `sitemap.xml`, để Google nhận bài.
 
 ## Kênh
 - Facebook: https://www.facebook.com/tomomottivn
