@@ -4,7 +4,7 @@
 (function () {
   var box = document.getElementById('kho'); if (!box || !window.TMMT) return;
   var EM = { 'Ăn uống': '🍜', 'Cơ thể người': '🧠', 'Đời sống': '🏠', 'Đồ vật quanh ta': '🧺', 'Công nghệ': '💻',
-    'Sức khoẻ': '🩺', 'Cơ thể khi yêu': '💞', 'Thiên nhiên': '🌿', 'Thể thao': '⚽' };
+    'Sức khoẻ': '🩺', 'Cơ thể khi yêu': '💞', 'Thiên nhiên': '🌿', 'Thể thao': '⚽', 'Vũ trụ': '🪐' };
   var BUOC = 10;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function so(n) { return n.toLocaleString('vi-VN'); }

@@ -6,7 +6,7 @@ Mục Hỏi đáp sẽ tăng nhanh (mỗi ngày ít nhất 1 câu), nên mọi b
 - Đường dẫn: `bai/<slug>.html`. Slug là câu hỏi rút gọn, không dấu, nối gạch ngang (vd `bao-nhieu-muoi`). Không đổi slug sau khi đăng, vì link đã chia sẻ lên Facebook.
 - Ảnh: `assets/img/bai/<slug>.jpg`, rộng khoảng 640–1200 px, dưới 150 KB.
 - Thẻ bắt buộc trong `<head>`:
-  - `<meta name="tmmt:cat">` một chủ đề: Ăn uống · Cơ thể người · Đời sống · Công nghệ · Cơ thể khi yêu
+  - `<meta name="tmmt:cat">` một chủ đề: Ăn uống · Cơ thể người · Đời sống · Công nghệ · Cơ thể khi yêu · Vũ trụ
   - `<meta name="tmmt:tags">` 4–8 từ khoá có dấu, cách bằng dấu phẩy (gồm cả từ đồng nghĩa: sắn, khoai mì)
   - `<meta name="tmmt:date">` ngày đăng YYYY-MM-DD
   - `<meta name="tmmt:emoji">` một emoji
